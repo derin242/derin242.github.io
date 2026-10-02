@@ -3,78 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070708">
     <title>Derin Ozturk | Cybersecurity Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
 
     <style>
         :root {
-            --term-main: #e2e8f0;
+            --term-main: #e4e4e7;
             --term-bright: #ffffff;
-            --term-dim: #64748b;
+            --term-text: #a8a8b3;
+            --term-dim: #7d7d88;
             --term-accent: #38bdf8;
-            --term-bg: #030712;
-            --panel-bg: rgba(15, 23, 42, 0.45);
-            --panel-border: rgba(51, 65, 85, 0.7);
+            --term-accent-2: #38bdf8;
+            --term-accent-2-soft: rgba(56, 189, 248, 0.1);
+            --term-accent-soft: rgba(56, 189, 248, 0.1);
+            --term-status: #38bdf8;
+            --term-bg: #070708;
+            --panel-bg: rgba(22, 22, 26, 0.55);
+            --panel-bg-hover: rgba(22, 22, 26, 0.85);
+            --panel-border: rgba(63, 63, 70, 0.6);
             --panel-border-hover: rgba(56, 189, 248, 0.5);
-            
-            --font-main: "JetBrains Mono", monospace;
+            --radius: 10px;
+
+            --font-main: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             font-family: var(--font-main);
-            background: var(--term-bg);
+            background:
+                radial-gradient(ellipse 70% 40% at 30% -5%, rgba(56, 189, 248, 0.07), transparent 70%),
+                radial-gradient(ellipse 60% 40% at 90% 0%, rgba(56, 189, 248, 0.05), transparent 70%),
+                var(--term-bg);
+            background-attachment: fixed;
             color: var(--term-main);
             line-height: 1.6;
             font-size: 14px;
             letter-spacing: 0.2px;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Ambient scanline effect */
-        body::before {
+        ::selection {
+            background: rgba(56, 189, 248, 0.3);
+            color: var(--term-bright);
+        }
+
+        /* Faint grid backdrop */
+        body::after {
             content: "";
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
-                rgba(0, 0, 0, 0.25) 50%
-            );
-            z-index: 9999;
-            background-size: 100% 4px;
+            inset: 0;
+            z-index: -1;
             pointer-events: none;
+            background-image:
+                linear-gradient(rgba(161, 161, 170, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(161, 161, 170, 0.045) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+                    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+        }
+
+        /* Drifting node network in the background; reacts to the cursor */
+        .bg-net {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* While playing with the network: no accidental text selection */
+        .net-grab,
+        .net-grab * {
+            cursor: grabbing !important;
+            -webkit-user-select: none;
+                    user-select: none;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--term-accent);
+            outline-offset: 3px;
         }
 
         /* Container Layout */
         .container {
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
+        /* Header */
         header {
-            padding: 70px 0 30px 0;
-            border-bottom: 1px dashed var(--panel-border);
+            padding: 96px 0 36px 0;
         }
 
         .header-title {
-            font-size: 28px;
+            font-size: clamp(30px, 6vw, 44px);
             font-weight: 700;
             color: var(--term-bright);
-            margin: 0 0 12px 0;
-            letter-spacing: 1px;
+            margin: 0 0 20px 0;
+            letter-spacing: 0;
+            line-height: 1.15;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
+            text-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
         }
 
         .header-title::before {
             content: ">";
             color: var(--term-accent);
+            font-weight: 500;
+        }
+
+        .header-title::after {
+            content: "";
+            width: 0.5em;
+            height: 0.95em;
+            background: var(--term-accent);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+            animation: blink 1.1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Name types itself out once on load */
+        .typed {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            width: calc(var(--n, 12) * 1ch);
+            animation: type 0.9s steps(var(--n, 12)) 0.3s backwards;
+        }
+
+        @keyframes type {
+            from { width: 0; }
+        }
+
+        .header-meta .meta-line {
+            flex-wrap: wrap;
+        }
+
+        .meta-sep {
+            color: rgba(56, 189, 248, 0.5);
         }
 
         .header-meta {
@@ -82,44 +168,93 @@
             font-size: 13px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            align-items: flex-start;
+            gap: 12px;
         }
 
         .header-meta span {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+        }
+
+        .header-meta .status {
+            color: #bae6fd;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 14px 5px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
         }
 
         .status-dot {
             width: 7px;
             height: 7px;
-            background: #22c55e;
+            background: var(--term-status);
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 0 8px #22c55e;
+            box-shadow: 0 0 8px var(--term-status);
+            animation: pulse 2.4s ease-in-out infinite;
         }
 
-        /* Navigation */
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6), 0 0 8px var(--term-status); }
+            50% { box-shadow: 0 0 0 5px rgba(56, 189, 248, 0), 0 0 8px var(--term-status); }
+        }
+
+        /* Navigation: floating pill */
         nav {
-            padding: 24px 0;
-            display: flex;
-            gap: 20px;
             position: sticky;
-            top: 0;
-            background: rgba(3, 7, 18, 0.9);
-            backdrop-filter: blur(8px);
+            top: 14px;
             z-index: 100;
-            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            display: flex;
+            gap: 4px;
+            width: fit-content;
+            max-width: 100%;
+            margin-top: 4px;
+            padding: 5px;
+            background: rgba(10, 10, 12, 0.72);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+                    backdrop-filter: blur(14px) saturate(140%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 999px;
+            box-shadow:
+                0 12px 32px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 26px -10px rgba(56, 189, 248, 0.5);
+            overflow-x: auto;
+            scrollbar-width: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        nav:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow:
+                0 12px 32px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 0 32px -8px rgba(56, 189, 248, 0.6);
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
         }
 
         nav a {
+            position: relative;
+            z-index: 1;
             color: var(--term-dim);
             text-decoration: none;
             font-size: 13px;
-            padding: 4px 8px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
+            padding: 7px 16px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: color 0.25s ease, background 0.25s ease;
+        }
+
+        nav a .nav-num {
+            color: rgba(56, 189, 248, 0.55);
+            transition: color 0.25s ease, text-shadow 0.25s ease;
         }
 
         nav a:hover {
@@ -127,56 +262,230 @@
             background: rgba(255, 255, 255, 0.05);
         }
 
+        nav a:hover .nav-num,
+        nav a.active .nav-num {
+            color: var(--term-accent);
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+        }
+
+        nav a.active {
+            color: var(--term-bright);
+        }
+
+        nav a.active:hover {
+            background: transparent;
+        }
+
+        nav a:focus-visible {
+            outline-offset: -2px;
+        }
+
+        /* Glowing pill that slides to the active link */
+        .nav-indicator {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 0;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.07));
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 16px -3px rgba(56, 189, 248, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.12);
+            pointer-events: none;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s ease;
+        }
+
+        .nav-indicator.ready {
+            opacity: 1;
+        }
+
         /* Sections */
         section {
-            padding: 48px 0;
+            padding: 56px 0;
+            scroll-margin-top: 84px;
         }
 
         h2 {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--term-accent);
             text-transform: uppercase;
-            margin: 0 0 24px 0;
-            letter-spacing: 2px;
+            margin: 0 0 28px 0;
+            letter-spacing: 2.5px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--term-accent);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+            flex-shrink: 0;
         }
 
         h2::after {
             content: "";
             flex: 1;
             height: 1px;
-            background: var(--panel-border);
+            background: linear-gradient(90deg, var(--panel-border), transparent);
         }
 
         .about-text {
-            color: #94a3b8;
-            font-size: 14px;
-            line-height: 1.7;
+            color: var(--term-text);
+            font-size: 15px;
+            line-height: 1.85;
             max-width: 720px;
             margin: 0;
+            padding-left: 20px;
+            border-left: 2px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* Experience Section */
+        /* Shared card styling */
+        .experience-card,
+        .project-card,
+        .contact-item {
+            /* Terminal-fill hover: a chunky left-to-right fill layered over the panel colour */
+            --fill: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.03));
+            background: var(--fill) left / 0% 100% no-repeat, var(--panel-bg);
+            transition: background-size 0.45s steps(10), background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease;
+        }
+
+        .experience-card,
+        .project-card {
+            position: relative;
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .experience-card:hover,
+        .project-card:hover,
+        .contact-item:hover {
+            background-size: 100% 100%;
+            background-color: var(--panel-bg-hover);
+        }
+
+        /* Cards also get an accent bar that steps down the left edge (extra background layer) */
+        .experience-card,
+        .project-card {
+            --bar: linear-gradient(var(--term-accent), var(--term-accent));
+            background:
+                var(--bar) left center / 2px 0% no-repeat,
+                var(--fill) left / 0% 100% no-repeat,
+                var(--panel-bg);
+        }
+
+        .experience-card:hover,
+        .project-card:hover {
+            background-size: 2px calc(100% - 20px), 100% 100%;
+        }
+
+        /* Blue corner brackets snap out around cards and contact buttons */
+        .experience-card::after,
+        .project-card::after,
+        .contact-item::after {
+            --c: var(--term-accent);
+            --s: 14px;
+            content: "";
+            position: absolute;
+            inset: 8px;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                linear-gradient(var(--c), var(--c)) top left / var(--s) 2px,
+                linear-gradient(var(--c), var(--c)) top left / 2px var(--s),
+                linear-gradient(var(--c), var(--c)) top right / var(--s) 2px,
+                linear-gradient(var(--c), var(--c)) top right / 2px var(--s),
+                linear-gradient(var(--c), var(--c)) bottom left / var(--s) 2px,
+                linear-gradient(var(--c), var(--c)) bottom left / 2px var(--s),
+                linear-gradient(var(--c), var(--c)) bottom right / var(--s) 2px,
+                linear-gradient(var(--c), var(--c)) bottom right / 2px var(--s);
+            background-repeat: no-repeat;
+            transition: inset 0.25s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.2s ease;
+        }
+
+        .contact-item::after {
+            --s: 9px;
+        }
+
+        .experience-card:hover::after,
+        .project-card:hover::after,
+        .contact-item:hover::after {
+            inset: -7px;
+            opacity: 1;
+        }
+
+        /* "$ " prompt types in front of card titles */
+        .project-title::before,
+        .exp-role::before {
+            content: "$ ";
+            color: var(--term-accent);
+            display: inline-block;
+            width: 0;
+            overflow: hidden;
+            white-space: pre;
+            vertical-align: bottom;
+            transition: width 0.2s steps(2);
+        }
+
+        .project-card:hover .project-title::before,
+        .experience-card:hover .exp-role::before {
+            width: 2ch;
+        }
+
+        .label {
+            display: inline-block;
+        }
+
+        /* Experience Section (timeline) */
         .experience-list {
+            --rail: 32px;   /* space reserved left of the cards */
+            --line-x: 8px;  /* horizontal centre of the timeline line */
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 20px;
+            padding-left: var(--rail);
         }
 
-        .experience-card {
-            background: var(--panel-bg);
-            border: 1px solid var(--panel-border);
-            border-radius: 6px;
-            padding: 24px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+        .experience-list::before {
+            content: "";
+            position: absolute;
+            left: var(--line-x);
+            transform: translateX(-50%);
+            top: 30px;
+            bottom: 30px;
+            width: 2px;
+            background: linear-gradient(var(--term-accent), var(--panel-border) 40%, rgba(63, 63, 70, 0.2));
         }
 
-        .experience-card:hover {
-            border-color: var(--panel-border-hover);
-            transform: translateY(-2px);
+        .experience-card::before {
+            content: "";
+            position: absolute;
+            /* Same centre as the line: offset back across the rail and the card's 1px border */
+            left: calc(var(--line-x) - var(--rail) - 1px);
+            transform: translateX(-50%);
+            top: 28px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--term-bg);
+            border: 2px solid var(--panel-border);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .experience-card.current::before {
+            border-color: var(--term-accent);
+            background: var(--term-accent);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15), 0 0 12px rgba(56, 189, 248, 0.6);
+        }
+
+        .experience-card:hover::before {
+            border-color: var(--term-accent);
         }
 
         .exp-header {
@@ -184,50 +493,81 @@
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 10px 16px;
+            margin-bottom: 8px;
         }
 
         .exp-role {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--term-bright);
-            margin: 0;
+            margin: 0 0 4px 0;
         }
 
         .exp-company {
-            color: var(--term-accent);
+            color: var(--term-accent-2);
             font-weight: 500;
         }
 
-        .exp-date {
+        .exp-sep {
+            color: var(--term-dim);
+            margin: 0 4px;
+        }
+
+        .exp-type {
             font-size: 12px;
             color: var(--term-dim);
+        }
+
+        .exp-date {
+            font-size: 11.5px;
+            color: var(--term-main);
             white-space: nowrap;
+            padding: 3px 10px;
+            border: 1px solid var(--panel-border);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .experience-card.current .exp-date {
+            color: var(--term-accent);
+            border-color: rgba(56, 189, 248, 0.35);
+            background: var(--term-accent-soft);
         }
 
         .exp-location {
             font-size: 12px;
             color: var(--term-dim);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .exp-desc {
-            color: #94a3b8;
-            font-size: 13px;
-            line-height: 1.6;
-            margin: 0 0 16px 0;
+            color: var(--term-text);
+            font-size: 13.5px;
+            line-height: 1.7;
+            margin: 0 0 18px 0;
         }
 
         .exp-bullets {
-            margin: 0 0 16px 0;
-            padding-left: 18px;
-            color: #94a3b8;
-            font-size: 13px;
+            margin: 0 0 18px 0;
+            padding: 0;
+            list-style: none;
+            color: var(--term-text);
+            font-size: 13.5px;
+            line-height: 1.7;
         }
 
         .exp-bullets li {
-            margin-bottom: 6px;
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .exp-bullets li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--term-accent);
         }
 
         .tags-container {
@@ -238,41 +578,40 @@
 
         .skill-tag {
             font-size: 11px;
-            color: var(--term-dim);
-            border: 1px solid rgba(100, 116, 139, 0.3);
-            padding: 2px 8px;
-            border-radius: 3px;
-            background: rgba(255, 255, 255, 0.01);
+            color: var(--term-text);
+            border: 1px solid rgba(113, 113, 122, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            color: var(--term-accent);
+            border-color: rgba(56, 189, 248, 0.4);
+            background: var(--term-accent-soft);
         }
 
         /* Projects Grid */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
             gap: 20px;
         }
 
         .project-card {
-            background: var(--panel-bg);
-            border: 1px solid var(--panel-border);
-            border-radius: 6px;
-            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .project-card:hover {
-            border-color: var(--panel-border-hover);
-            transform: translateY(-2px);
         }
 
         .project-header {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 12px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 14px;
         }
 
         .project-title {
@@ -280,58 +619,90 @@
             font-size: 16px;
             font-weight: 700;
             color: var(--term-bright);
+            word-break: break-word;
+            transition: color 0.2s ease;
+        }
+
+        .project-card:hover .project-title {
+            color: var(--term-accent);
         }
 
         .project-tag {
             font-size: 11px;
-            color: var(--term-dim);
-            border: 1px solid rgba(100, 116, 139, 0.3);
-            padding: 2px 6px;
-            border-radius: 3px;
+            color: var(--term-accent-2);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: var(--term-accent-2-soft);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
         .project-desc {
-            color: #94a3b8;
-            font-size: 13px;
-            line-height: 1.6;
-            margin: 0 0 20px 0;
+            color: var(--term-text);
+            font-size: 13.5px;
+            line-height: 1.7;
+            margin: 0 0 22px 0;
         }
 
         .project-link {
             align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             color: var(--term-main);
             text-decoration: none;
             font-size: 12px;
-            padding: 6px 12px;
+            font-weight: 500;
+            padding: 7px 14px;
             border: 1px solid var(--panel-border);
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
             transition: all 0.2s ease;
         }
 
-        .project-link:hover {
-            background: var(--term-bright);
+        /* Make the whole card clickable */
+        .project-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+        }
+
+        .arrow {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .project-card:hover .project-link {
+            background: var(--term-accent);
             color: var(--term-bg);
-            border-color: var(--term-bright);
-            font-weight: 500;
+            border-color: var(--term-accent);
+        }
+
+        .project-card:hover .arrow,
+        .contact-item:hover .arrow {
+            transform: translateX(4px);
         }
 
         /* Contact & Links */
         .contact-links {
             display: flex;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         .contact-item {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             color: var(--term-bright);
             text-decoration: none;
-            font-size: 13px;
+            font-size: 14px;
+            font-weight: 500;
             border: 1px solid var(--panel-border);
-            padding: 10px 16px;
-            border-radius: 4px;
-            background: var(--panel-bg);
-            transition: all 0.2s ease;
+            padding: 14px 22px;
+            border-radius: 8px;
         }
 
         .contact-item:hover {
@@ -340,139 +711,115 @@
         }
 
         footer {
-            padding: 60px 0;
+            margin-top: 24px;
+            padding: 48px 0 64px;
             text-align: center;
             color: var(--term-dim);
             font-size: 12px;
+            letter-spacing: 1.5px;
             border-top: 1px dashed var(--panel-border);
+        }
+
+        /* Scroll reveal (only when JS is available) */
+        .js .reveal:not(.visible) {
+            opacity: 0;
+        }
+
+        .reveal.visible {
+            animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         /* Responsive adjustments */
         @media (max-width: 640px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
+            .container {
+                padding: 0 16px;
             }
             header {
-                padding: 40px 0 20px 0;
+                padding: 56px 0 28px 0;
             }
-            .header-title {
-                font-size: 22px;
+            section {
+                padding: 44px 0;
+            }
+            nav {
+                top: 10px;
+            }
+            nav a {
+                font-size: 12px;
+                padding: 7px 12px;
+            }
+            .experience-list {
+                --rail: 24px;
+                --line-x: 6px;
+            }
+            .experience-card,
+            .project-card {
+                padding: 20px;
+            }
+            .contact-item {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
+<canvas class="bg-net" aria-hidden="true"></canvas>
 
 <div class="container">
     <header>
-        <h1 class="header-title">Derin Ozturk</h1>
+        <h1 class="header-title"><span class="typed">Derin Ozturk</span></h1>
         <div class="header-meta">
-            <span><span class="status-dot"></span> Cybersecurity Student</span>
-            <span>Location: Sheridan College | 3rd Year (Graduation: 2028)</span>
+            <span class="status"><span class="status-dot"></span> Cybersecurity Student</span>
+            <span class="meta-line">Sheridan College<span class="meta-sep">/</span>3rd Year<span class="meta-sep">/</span>Class of 2028</span>
         </div>
     </header>
 
     <nav>
-        <a href="#about">[01] About</a>
-        <a href="#projects">[02] Projects</a>
-		<a href="#experience">[03] Experience</a>
-        <a href="#contact">[04] Contact</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#about"><span class="label"><span class="nav-num">[01]</span> About</span></a>
+        <a href="#experience"><span class="label"><span class="nav-num">[02]</span> Experience</span></a>
+        <a href="#projects"><span class="label"><span class="nav-num">[03]</span> Projects</span></a>
+        <a href="#contact"><span class="label"><span class="nav-num">[04]</span> Contact</span></a>
     </nav>
 
     <section id="about">
         <h2>About_Me</h2>
-        <p class="about-text">
-            I am a cybersecurity student focused on web application security, penetration testing, vulnerability research, and secure software development. I regularly work through security labs, compete in CTFs and hackathons, and build tooling to automate security analysis and system management. My favorite subject of all is web application security.
+        <p class="about-text reveal">
+            I am a cybersecurity student focused on web application security, penetration testing, vulnerability research, and secure software development. I regularly work through security labs, compete in CTFs and hackathons, and build tooling to automate security analysis and system management. My favorite subject of all is web application security :D
         </p>
-    </section>
-
-    <section id="projects">
-        <h2>Filesystem / Projects</h2>
-
-        <div class="projects-grid">
-            <div class="project-card">
-                <div>
-                    <div class="project-header">
-                        <h3 class="project-title">QZ_Management</h3>
-                        <span class="project-tag">Security / AI</span>
-                    </div>
-                    <p class="project-desc">
-                        Full-stack security infrastructure tool. Automates vulnerability detection using Gemini AI normalization and NIST NVD cross-referencing.
-                    </p>
-                </div>
-                <a href="https://devpost.com/software/qz-management" class="project-link">Devpost Link &rarr;</a>
-            </div>
-
-            <div class="project-card">
-                <div>
-                    <div class="project-header">
-                        <h3 class="project-title">ISSessions_FantasyCTF</h3>
-                        <span class="project-tag">CTF / Web App</span>
-                    </div>
-                    <p class="project-desc">
-                        Developed 5 security CTF challenges covering Web Exploitation & OSINT for ISSessions Fantasy CTF. Featured challenge: E-Bazaar.
-                    </p>
-                </div>
-                <a href="https://github.com/derin242/E-Bazaar-Writeup" class="project-link">Read Writeup &rarr;</a>
-            </div>
-
-            <div class="project-card">
-                <div>
-                    <div class="project-header">
-                        <h3 class="project-title">Cant_Bear_Boredom</h3>
-                        <span class="project-tag">Web App / AI</span>
-                    </div>
-                    <p class="project-desc">
-                        Full-stack application powered by Flask, Tailwind CSS, and Gemini API that dynamically generates web tools and micro-apps on demand.
-                    </p>
-                </div>
-                <a href="https://devpost.com/software/can-t-bear-boredom" class="project-link">Devpost Link &rarr;</a>
-            </div>
-
-            <div class="project-card">
-                <div>
-                    <div class="project-header">
-                        <h3 class="project-title">PortSwigger_Labs</h3>
-                        <span class="project-tag">Web Pentesting</span>
-                    </div>
-                    <p class="project-desc">
-                        Comprehensive writeups and solution walkthroughs for PortSwigger Web Security Academy labs.
-                    </p>
-                </div>
-                <a href="https://github.com/derin242/PortSwigger-Lab-Write-ups" class="project-link">See Writeups &rarr;</a>
-            </div>
-
-            <div class="project-card">
-                <div>
-                    <div class="project-header">
-                        <h3 class="project-title">Paddington_Extension</h3>
-                        <span class="project-tag">Firefox Add-on</span>
-                    </div>
-                    <p class="project-desc">
-                        Firefox extension utilizing BeautifulSoup and Perplexity AI to analyze metadata and evaluate bias in online news articles.
-                    </p>
-                </div>
-                <a href="https://devpost.com/software/paddington" class="project-link">Devpost Link &rarr;</a>
-            </div>
-        </div>
     </section>
 
     <section id="experience">
         <h2>Log / Experience</h2>
         <div class="experience-list">
-            
-            <div class="experience-card">
+
+            <div class="experience-card current reveal">
                 <div class="exp-header">
                     <div>
                         <h3 class="exp-role">AI Researcher</h3>
-                        <span class="exp-company">Sheridan College</span> &bull; <span style="font-size: 12px; color: var(--term-dim);">Contract Part-time</span>
+                        <span class="exp-company">Sheridan College</span><span class="exp-sep">&bull;</span><span class="exp-type">Contract Part-time</span>
                     </div>
                     <span class="exp-date">Sep 2026 - Present</span>
                 </div>
                 <div class="exp-location">Oakville, Ontario, Canada &bull; On-site</div>
-                <p class="exp-desc">
-                    Ensuring accuracy and transparency in Generative AI through reasoning observability.
-                </p>
+                <ul class="exp-bullets">
+                    <li>Ensuring accuracy and transparency in Generative AI through reasoning observability.</li>
+                </ul>
                 <div class="tags-container">
                     <span class="skill-tag">Research Skills</span>
                     <span class="skill-tag">Python</span>
@@ -481,7 +828,7 @@
                 </div>
             </div>
 
-            <div class="experience-card">
+            <div class="experience-card current reveal">
                 <div class="exp-header">
                     <div>
                         <h3 class="exp-role">CTF Developer</h3>
@@ -490,9 +837,10 @@
                     <span class="exp-date">Sep 2025 - Present</span>
                 </div>
                 <div class="exp-location">Oakville, Ontario, Canada</div>
-                <p class="exp-desc">
-                    Developing CTF challenges for the largest academic information security club in Canada.
-                </p>
+                <ul class="exp-bullets">
+                    <li>Developing CTF challenges for the largest academic information security club in Canada.</li>
+                    <li>Developed 5 security CTF challenges covering Web Exploitation &amp; OSINT for ISSessions Fantasy CTF, including a spotlight challenge, E-Bazaar.</li>
+                </ul>
                 <div class="tags-container">
                     <span class="skill-tag">Burp Suite</span>
                     <span class="skill-tag">Back-End Web Development</span>
@@ -501,11 +849,11 @@
                 </div>
             </div>
 
-            <div class="experience-card">
+            <div class="experience-card reveal">
                 <div class="exp-header">
                     <div>
                         <h3 class="exp-role">Cybersecurity Intern (Voluntary)</h3>
-                        <span class="exp-company">Trend Micro</span> &bull; <span style="font-size: 12px; color: var(--term-dim);">Internship</span>
+                        <span class="exp-company">Trend Micro</span><span class="exp-sep">&bull;</span><span class="exp-type">Internship</span>
                     </div>
                     <span class="exp-date">Jul 2025 - Aug 2025</span>
                 </div>
@@ -526,11 +874,83 @@
 
         </div>
     </section>
-	    <section id="contact">
+
+    <section id="projects">
+        <h2>Filesystem / Projects</h2>
+
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-header">
+                        <h3 class="project-title">QZ_Management</h3>
+                        <span class="project-tag">Security / AI</span>
+                    </div>
+                    <p class="project-desc">
+                        Full-stack security infrastructure tool. Automates vulnerability detection using Gemini AI normalization and NIST NVD cross-referencing.
+                    </p>
+                </div>
+                <a href="https://devpost.com/software/qz-management" class="project-link">Devpost Link <span class="arrow">&rarr;</span></a>
+            </div>
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-header">
+                        <h3 class="project-title">ISSessions_FantasyCTF</h3>
+                        <span class="project-tag">CTF / Web App</span>
+                    </div>
+                    <p class="project-desc">
+                        Developed 5 security CTF challenges covering Web Exploitation & OSINT for ISSessions Fantasy CTF. Featured challenge: E-Bazaar.
+                    </p>
+                </div>
+                <a href="https://github.com/derin242/E-Bazaar-Writeup" class="project-link">Read Writeup <span class="arrow">&rarr;</span></a>
+            </div>
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-header">
+                        <h3 class="project-title">Cant_Bear_Boredom</h3>
+                        <span class="project-tag">Web App / AI</span>
+                    </div>
+                    <p class="project-desc">
+                        Full-stack application powered by Flask, Tailwind CSS, and Gemini API that dynamically generates web tools and micro-apps on demand.
+                    </p>
+                </div>
+                <a href="https://github.com/derin242/Cant-Bear-Boredom" class="project-link">Source Code <span class="arrow">&rarr;</span></a>
+            </div>
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-header">
+                        <h3 class="project-title">PortSwigger_Labs</h3>
+                        <span class="project-tag">Web Pentesting</span>
+                    </div>
+                    <p class="project-desc">
+                        Comprehensive writeups and solution walkthroughs for PortSwigger Web Security Academy labs.
+                    </p>
+                </div>
+                <a href="https://github.com/derin242/PortSwigger-Lab-Write-ups" class="project-link">See Writeups <span class="arrow">&rarr;</span></a>
+            </div>
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-header">
+                        <h3 class="project-title">Paddington_Extension</h3>
+                        <span class="project-tag">Firefox Add-on</span>
+                    </div>
+                    <p class="project-desc">
+                        Firefox extension utilizing BeautifulSoup and Perplexity AI to analyze metadata and evaluate bias in online news articles.
+                    </p>
+                </div>
+                <a href="https://devpost.com/software/paddington" class="project-link">Devpost Link <span class="arrow">&rarr;</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
         <h2>Comm_Channel</h2>
-        <div class="contact-links">
-            <a href="https://www.linkedin.com/in/derin-ozturk" class="contact-item">LinkedIn &rarr;</a>
-            <a href="https://github.com/derin242" class="contact-item">GitHub Profile &rarr;</a>
+        <div class="contact-links reveal">
+            <a href="https://www.linkedin.com/in/derin-ozturk" class="contact-item"><span class="label">LinkedIn</span> <span class="arrow">&rarr;</span></a>
+            <a href="https://github.com/derin242" class="contact-item"><span class="label">GitHub Profile</span> <span class="arrow">&rarr;</span></a>
         </div>
     </section>
     <footer>
@@ -539,6 +959,7 @@
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // Open external links in a new tab
         const links = document.querySelectorAll('a');
         links.forEach(link => {
             if (!link.getAttribute('href').startsWith('#')) {
@@ -546,6 +967,337 @@
                 link.setAttribute('rel', 'noopener noreferrer');
             }
         });
+
+        // Size the typing animation to the name's length
+        const typed = document.querySelector('.typed');
+        typed.style.setProperty('--n', typed.textContent.length);
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Background node network.
+        //   hover: nearby nodes light up, lean toward the cursor and link to it
+        //   click empty space: drop a new node + send a ping that hops through the network
+        //   hold empty space: gravity well that pulls nodes into orbit; release to fling them
+        (function () {
+            const canvas = document.querySelector('.bg-net');
+            const ctx = canvas.getContext('2d');
+            const LINK = 130;      // max distance for node-to-node lines
+            const REACH = 180;     // hover influence radius
+            const WELL = 320;      // gravity well radius
+            const MAX_SPEED = 7;
+            const EXTRA = 40;      // how many clicked-in nodes can exist at once
+            // Clicks on these keep their normal behaviour (links, cards, text selection)
+            const NOT_BACKGROUND = 'a, button, nav, p, li, h1, h2, h3, .label, .skill-tag, .project-tag, .exp-date, .exp-location, .experience-card, .project-card, .contact-item, .header-meta';
+
+            let w, h, nodes = [];
+            let cursor = null;
+            let hold = null;       // { x, y, x0, y0, start, moved }
+            const rings = [];      // expanding click rings
+
+            function makeNode(x, y, spawned) {
+                const vx = (Math.random() - 0.5) * 0.25;
+                const vy = (Math.random() - 0.5) * 0.25;
+                return { x, y, vx, vy, bvx: vx, bvy: vy, flash: -1, spawned, born: performance.now() };
+            }
+
+            function setup() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(70, Math.round(w * h / 24000));
+                nodes = Array.from({ length: count }, () => makeNode(Math.random() * w, Math.random() * h, false));
+            }
+
+            // Breadth-first "ping": each hop away from the clicked node flashes a little later
+            function ping(x, y, now) {
+                let start = null, best = Infinity;
+                nodes.forEach(n => {
+                    const d = Math.hypot(n.x - x, n.y - y);
+                    if (d < best) { best = d; start = n; }
+                });
+                if (!start) return;
+                const hops = new Map([[start, 0]]);
+                const queue = [start];
+                while (queue.length) {
+                    const a = queue.shift();
+                    const hop = hops.get(a);
+                    nodes.forEach(b => {
+                        if (!hops.has(b) && Math.hypot(a.x - b.x, a.y - b.y) < LINK) {
+                            hops.set(b, hop + 1);
+                            queue.push(b);
+                        }
+                    });
+                }
+                hops.forEach((hop, n) => { n.flash = now + hop * 90; });
+            }
+
+            function onClick(x, y) {
+                const now = performance.now();
+                // Shockwave: push nearby nodes outward
+                nodes.forEach(n => {
+                    const dx = n.x - x, dy = n.y - y;
+                    const d = Math.hypot(dx, dy) || 1;
+                    if (d < 160) {
+                        const f = (1 - d / 160) * 3;
+                        n.vx += (dx / d) * f;
+                        n.vy += (dy / d) * f;
+                    }
+                });
+                // Drop a new node, retiring the oldest clicked-in one past the limit
+                nodes.push(makeNode(x, y, true));
+                const spawned = nodes.filter(n => n.spawned);
+                if (spawned.length > EXTRA) nodes.splice(nodes.indexOf(spawned[0]), 1);
+                rings.push({ x, y, start: now });
+                ping(x, y, now);
+            }
+
+            function physics() {
+                nodes.forEach(n => {
+                    if (hold) {
+                        const dx = hold.x - n.x, dy = hold.y - n.y;
+                        const d = Math.hypot(dx, dy) || 1;
+                        if (d < WELL) {
+                            const f = 1 - d / WELL;
+                            // Pull inward plus a sideways push, which turns into an orbit
+                            n.vx += (dx / d) * f * 0.5 + (-dy / d) * f * 0.35;
+                            n.vy += (dy / d) * f * 0.5 + (dx / d) * f * 0.35;
+                        }
+                    }
+                    // Ease back toward the calm drift once nothing is acting on the node
+                    n.vx += (n.bvx - n.vx) * 0.02;
+                    n.vy += (n.bvy - n.vy) * 0.02;
+                    const speed = Math.hypot(n.vx, n.vy);
+                    if (speed > MAX_SPEED) { n.vx *= MAX_SPEED / speed; n.vy *= MAX_SPEED / speed; }
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0) { n.x = 0; n.vx = Math.abs(n.vx); n.bvx = Math.abs(n.bvx); }
+                    if (n.x > w) { n.x = w; n.vx = -Math.abs(n.vx); n.bvx = -Math.abs(n.bvx); }
+                    if (n.y < 0) { n.y = 0; n.vy = Math.abs(n.vy); n.bvy = Math.abs(n.bvy); }
+                    if (n.y > h) { n.y = h; n.vy = -Math.abs(n.vy); n.bvy = -Math.abs(n.bvy); }
+                });
+            }
+
+            function draw() {
+                const now = performance.now();
+                ctx.clearRect(0, 0, w, h);
+
+                // Where each node is drawn: nudged toward the cursor (render-only, so nodes never clump)
+                const pts = nodes.map(n => {
+                    let x = n.x, y = n.y, near = 0;
+                    if (cursor && !hold) {
+                        const dx = cursor.x - n.x, dy = cursor.y - n.y;
+                        const d = Math.hypot(dx, dy);
+                        if (d < REACH) {
+                            near = 1 - d / REACH;
+                            x += dx * near * 0.12;
+                            y += dy * near * 0.12;
+                        }
+                    }
+                    // Ping flash: bright for a moment, then fades over 600ms
+                    const t = n.flash < 0 ? -1 : now - n.flash;
+                    const flash = t >= 0 && t < 600 ? 1 - t / 600 : 0;
+                    // Clicked-in nodes fade in
+                    const grow = n.spawned ? Math.min(1, (now - n.born) / 300) : 1;
+                    return { x, y, near, flash, grow };
+                });
+
+                ctx.lineWidth = 1;
+                for (let i = 0; i < pts.length; i++) {
+                    const a = pts[i];
+                    for (let j = i + 1; j < pts.length; j++) {
+                        const b = pts[j];
+                        const d = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (d < LINK) {
+                            const boost = Math.max(a.near, b.near) * 0.3 + Math.min(a.flash, b.flash) * 0.6;
+                            ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - d / LINK) * (0.2 + boost)) + ')';
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+                    if (a.near > 0) {
+                        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (a.near * 0.45) + ')';
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(cursor.x, cursor.y);
+                        ctx.stroke();
+                    }
+                    const lit = Math.max(a.near, a.flash);
+                    ctx.fillStyle = lit > 0
+                        ? 'rgba(125, 211, 252, ' + (0.4 + lit * 0.6) * a.grow + ')'
+                        : 'rgba(190, 190, 202, ' + 0.58 * a.grow + ')';
+                    const size = (2.75 + a.near * 1.5 + a.flash * 2.5) * a.grow;
+                    ctx.fillRect(a.x - size / 2, a.y - size / 2, size, size);
+                }
+
+                // Click rings
+                for (let i = rings.length - 1; i >= 0; i--) {
+                    const t = (now - rings[i].start) / 600;
+                    if (t >= 1) { rings.splice(i, 1); continue; }
+                    ctx.strokeStyle = 'rgba(56, 189, 248, ' + (1 - t) * 0.6 + ')';
+                    ctx.beginPath();
+                    ctx.arc(rings[i].x, rings[i].y, 6 + t * 150, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Gravity well: pulsing core while the mouse is held down
+                if (hold) {
+                    const held = Math.min(1, (now - hold.start) / 400);
+                    const pulse = 0.5 + 0.5 * Math.sin(now / 120);
+                    ctx.strokeStyle = 'rgba(56, 189, 248, ' + (0.25 + pulse * 0.25) * held + ')';
+                    ctx.beginPath();
+                    ctx.arc(hold.x, hold.y, 14 + pulse * 6, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.fillStyle = 'rgba(125, 211, 252, ' + 0.8 * held + ')';
+                    ctx.beginPath();
+                    ctx.arc(hold.x, hold.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function step() {
+                physics();
+                draw();
+                requestAnimationFrame(step);
+            }
+
+            setup();
+            window.addEventListener('resize', () => { setup(); if (reduceMotion) draw(); });
+
+            window.addEventListener('pointermove', e => {
+                cursor = { x: e.clientX, y: e.clientY };
+                if (hold) {
+                    if (Math.hypot(e.clientX - hold.x0, e.clientY - hold.y0) > 8) hold.moved = true;
+                    hold.x = e.clientX;
+                    hold.y = e.clientY;
+                }
+                if (reduceMotion) draw();
+            }, { passive: true });
+
+            document.addEventListener('pointerleave', () => {
+                cursor = null;
+                if (reduceMotion) draw();
+            });
+
+            // Reduced motion: one still frame with hover highlights, no physics or play
+            if (reduceMotion) {
+                draw();
+                return;
+            }
+
+            window.addEventListener('pointerdown', e => {
+                if (e.button !== 0 || e.target.closest(NOT_BACKGROUND)) return;
+                hold = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, start: performance.now(), moved: false };
+                document.documentElement.classList.add('net-grab');
+            });
+
+            function release(cancelled) {
+                if (!hold) return;
+                const quick = performance.now() - hold.start < 250 && !hold.moved;
+                if (quick && !cancelled) onClick(hold.x, hold.y);
+                hold = null;
+                document.documentElement.classList.remove('net-grab');
+            }
+
+            window.addEventListener('pointerup', () => release(false));
+            window.addEventListener('pointercancel', () => release(true));
+            window.addEventListener('blur', () => release(true));
+
+            requestAnimationFrame(step);
+        })();
+
+        const reveals = document.querySelectorAll('.reveal');
+        const navLinks = document.querySelectorAll('nav a');
+
+        if (!('IntersectionObserver' in window)) {
+            reveals.forEach(el => el.classList.add('visible'));
+            return;
+        }
+
+        // Fade cards in as they scroll into view, staggered within each group
+        reveals.forEach(el => {
+            const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
+            el.style.setProperty('--d', (siblings.indexOf(el) * 0.07) + 's');
+        });
+
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Highlight the nav link for the section currently on screen
+        const sections = Array.from(document.querySelectorAll('section[id]'));
+        const nav = document.querySelector('nav');
+
+        const indicator = document.querySelector('.nav-indicator');
+        let activeId = null;
+
+        function moveIndicator() {
+            const link = document.querySelector('nav a.active');
+            if (!link) return;
+            indicator.style.width = link.offsetWidth + 'px';
+            indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+            if (!indicator.classList.contains('ready')) {
+                // Skip the slide on first placement, then enable it
+                requestAnimationFrame(() => indicator.classList.add('ready'));
+            }
+        }
+
+        function setActive(id) {
+            if (id === activeId) return;
+            activeId = id;
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+            moveIndicator();
+            // On narrow screens where the nav scrolls sideways, keep the active link in view
+            const link = document.querySelector('nav a.active');
+            if (link && nav.scrollWidth > nav.clientWidth) {
+                nav.scrollTo({ left: link.offsetLeft - 8, behavior: 'smooth' });
+            }
+        }
+
+        function updateActive() {
+            // At the bottom of the page, the last section wins even if it's short
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            if (atBottom) {
+                setActive(sections[sections.length - 1].id);
+                return;
+            }
+            // Otherwise pick the last section whose top has passed a line just below the sticky nav
+            const line = nav.offsetHeight + window.innerHeight * 0.3;
+            let current = sections[0].id;
+            sections.forEach(s => {
+                if (s.getBoundingClientRect().top <= line) current = s.id;
+            });
+            setActive(current);
+        }
+
+        let ticking = false;
+        function onScroll() {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(() => {
+                    updateActive();
+                    ticking = false;
+                });
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', () => { onScroll(); moveIndicator(); });
+        if (document.fonts) document.fonts.ready.then(moveIndicator);
+        updateActive();
     });
 </script>
 

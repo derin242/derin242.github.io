@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070708">
+    <meta name="theme-color" content="#0a0a0a">
     <title>Derin Ozturk | Cybersecurity Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,21 +11,50 @@
     <script>document.documentElement.classList.add('js');</script>
 
     <style>
+        /* JetBrains Mono subset (OFL 1.1, (c) 2020 The JetBrains Mono Project Authors):
+           box drawing, block elements, geometric shapes and arrows, which the Google Fonts
+           build leaves out. Same family name, so the browser picks it for just those glyphs. */
+        @font-face {
+            font-family: "JetBrains Mono";
+            font-weight: 400;
+            font-display: block;
+            src: url(data:font/woff2;base64,d09GMgABAAAAABNkAA0AAAAAQeAAABMQAAJN0wAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgAIUGEQgK6SjIEgE2AiQDg2ALg2AABCAFiUIHIBuFLhXTzZ0C5wFkir/flOD/ywTtCMN2xRcaxy1ZEZRiXXZ5p1PMubj4KSIOjc9pMvAXmWeYkin/2xpmAToABL3xR29TIzrEdMVgGZjp4+cjJJmFyJab3X9qkbWqWiVYhCIeJzESoaqRdGFxSO6I5vyfYK8NJa3jbRB7BLn7wTQl4D38qhCyURIkWFUT3scCpWglVJBq6qlorp5aqFAxoXqvzbcZSat1BlYB6oDatARXXivwev973+Yg+fvIrd2G+6vTNUdI9P3G9h6UxBBIJEpiGEImAVY1JWO0BU3xB0BrewNUrpCS/1uaUs3dWb50HRNM27QG0LkgMxg08+dryo52s3NV43UcOV1uVUq9Wcn2at0qYSnMLK1UVjprgBkHBfBwv9DATjCJLtMaIMuWqhCCZa6031m/t31/GrxxlrshVjoFtgQjw+Ay2/t6bxgBXgnj0bY9JQuGsAHmLwBw51PiyeTuMd6P8iKwoQn3ZBeZWnPoJ7kWsJ5+uJzwRAOFx6ep/uSOW633dHWq/bO//j9BmBRWBd8fdNZbQIYFUGCBOFMC4sxKAehiCrLHOa3RYa0NNunW57Azrrntnieee1m987o9z7/0+qdffferMWq194P1umwhBnKXPLt3KDZeu/vOF1/rl591wOBTlDwZtPKa3KRcc/BXwO9u/54Cjw7bbBrAowQik4UYTVeCLyvGgKUz032A3FGj+//uLsLi4OHlpmxOPgEJtm4MO3vHt2921xxvO9ioa9pXv79Bu2Te/3ctmvPfsQFj69Fb19acen59/pOltztPPrs69/Himx071+kXzj6rqT6ynrpx5VxX84kNZ55eXvBo04W1p5f1n9/Yvm3VdmVx2cpZRStmyu8ZFHcvlb56WPnyQcXyKtmdiyUv7pdv2dzds7Wvd8+hA9LtUGs1NZW9DqvTwosTZy5cuXHnwRPGnx9fPli84SJFifYv0jSI2GTTCUjkKzDFDEJSU+URKcTDlyxFqgRpYsVLFINGmgkAvgAgP9ABCHwhOgIAGQCABDkFfij1LWkHU9BTxAv8iOVvpBe5AnlbTJJChCJQtl5kY+1sB22N3bdWceA218b3x5Zl96p768WAuzqEJoRrHLc7ff7gwYQ+Ol04McEftPDNkVrjgFXt23ZeezM+/t1zO+V6gtkvjWa/BTa8+AUEFCY0w6W79w7nKQsQ9f7pBOf5lRNHqCJcTYh6nqAuUeJ6OZ4Nlvf1KkSVqnIzlV5D7DVspnB/Ro+ZdPEFDho98oAR7TWJDg+h4QuTd/nwMKlrcsesn+e87x7nqHq7eUykTUa7RU20607racbirZY+KV88BFU+a9my7Rfd7h47z5y976DZZOQ5DMeY3m0ZW7H70GP9OEtsMT+0jVmkTz/stZzQoOP4dvMYBfnR5/WwzZ5xM2L+rh00W+2KOL1HocgyKl88vrKN6lWFUOOn4j/0WBcYFlz383Z/X98Wy61foSMnIIw/0ebA1q3d9M1moGQsHHnbc+TghDq0WM4nF6ksfHeL3n10SiWRZ+gUJLUTYp2gtmqZwhGFL0QYUVeqxcg2Hh4kQTYMxTIs6CwCuwpkSvYAGZOlx2T5wVXUydb90GMtJZeLf9687ce1kQh5e/1n+OGnn4jebRmb+HSTNsZfqEv0/8oMtLm26Gfmk62b6gTZj6qGA/6dnc1IX5vqiMVPXqhxqr3tr9gXiHthUcbUGXais2xlylH8ASyUlL2N+A6wg5AveI7Pyfygo9PmMM3Sos2RDdsJ4ueJ6yOWjLNhySCgBgMYG4w7fxWcqYPv2Bd6ZhWWtgpr9rAVL91sBdGzGD7Vl1TqZkYss7oDxkEXnDCJVC29yCEkL0qG+hrLFTI0Mpr/CCSNrIpItnckRGZxPmERk9ivOZKXlv1qIb2vgY8aEWWExc4YluqPNUrNxzFJTSIJi0c1oR/dxLLtbuXL1GsbfQvpurfHx+BLRqNsfrggBrvcG8hH2d6Rj5KYYeyzktseyBHhjkDZItCiyfNKPMsycZK3QsUaf7nCy87/mdsfsdPYXIlslTWuTVZ/MW+MIEo/8tuRS95eS1WAQ9MeulLrmtWf63M+mu93PTv4eP6iCQHqNljYbsvukLd20hZ1jAtqh4UOsrBjqSwj/xIn5FpW1oSu3ZaqvdaOWrpyG3PL3aJ5xWltYQvsLCxk1JGsepiu1LUO8YU2XMwQHsJxjN+TlEviAXbcQj/zh132hZY/7xxHb7fbREifdtCq4NxlHqmVYtVQvon0uNlVOx4bphYnr10dPZyeDVtSMny6UILV08m98PjZ88w90sHZPZiMCzft5Ny5Y4doHz5+9Diwmj0fLeKwdG2xo077CzPOXOZ8puWaeTLQWOhdXnjEOMAAbyoFclIRqpvVgur9um2tIJ4p4PUDvGZRsbvXWdTD/PwZtWY/1iVJFcZka7bipaAZEFz8csCZPca8waTNr2jS6hBLxJFV77wyqTERDI/ApO5JqlAgVk4iLV0iRCBitPHmXLVUfw8AnEDE2+Tlhyg8M4TsaPHkaXWWzQ5SYm/sa4zrNlIbUMgn4D8xyW6+71TH++yKXcum767ravbtNRBDYVZRYQRTaCm7IQkOkV7WEhtlcG+kNtgyNuw4AYHQJMStTHVonVEkFgT7q+za+DeWMiL/pKIHawYl3T4VLZsfLD3/J3JEL4z8RYi4mCO3HcN0BjToP9xDXkLEFcObVsve1GS22A4rFreqw2GiKtrDJfStnqVeswCB85oXMiXcAPIaQc12Iwos+ttPAkjsI2FRhIf6hAaSlZODoReDIwTfvPtFbHvG3YUNmCHYCsHXHzwPxlFeTWEmBGxkxXj/ypEs8eRyNpY7JGPbe7uhwZLLgyZ4qS9/TkD4N/UKYGzhz2yL19Iruj8IJoBCG/Oe7ir4r4n8MLT8M3GheVfn726clLh3MezP3esKTf63/+PrTVraellGRh/HbkRMkrRwpVzehI2BoVg7VaemiBPaJW3tZyS3xt22geS04WOwJk6tvDSTYkbYNY++ZYvAL1pqdr8evHavux0WLCWk1lN+w2knHt7o9MxSMfFtm1vjJO1n2pZoTxCUug4slcsCnDYmTk4Du7dTKTn6SkLx2iagqmQudCPmeXHNUOspvzeUdPsrbqgGi0hOCnXZczRaONJxe1ZeddqFuLh+Yl1KHh4d77xnO1E5asw7OwyqZyyu5S6unbFawx55z27bhAnb7O6NjF+tkcys5c6sFcvLxrtu27dt7Nhtm2tcrORlIH65SJV6j3mLVYsWqngrVHTCcqXytxy8fblTyq9YEvQSTy0i63lFMtLbYa5K3LqzVSuK7KFoNyXKaK7FPiPx5RcR9dK6JYJWJXfNKmHdYkk9AUNniDOqG5a2LVI1VIPcbe6EknBK+FDcjhI0n4m0HjiLsmuzOZ25MZxeNJfXqYf74QkWzMLKcmGLHNLyA2nLjDmXPG0SN24akTyeGJ9aFhktjuRGi8qCUs+VYbMEC6BPntw8l1IeVGsu58ojU2Zou0HEcd9hKvlckWcAf3b9/Pwm5rhuFSjdeZWPiEercV7Zfo2C/LkT82cJ9SmQ0cnTVapitu7pJ3hnyfJSYnvkJGhsJ0qzB5A8c3/qDuOuRuDktZacn83cJhDO0hE61idJvBKanLXoXwsjPbZws3EzyVaXhJlpKxKmGdIMy1ekJcVmfdDYCZzHrVvswX4xtm1ptfY/Ynn4oneW3Gu7B+6Y5lWpZ+vqrzT+DmYHTus97Je5trkCq4vsOleSyKTKO/JdRU2qKyFkSOUuebeyhFyyBMw9SR0D8aIwNxHmSDI/Um4qU2VWuap8fMBqytt78fQwb0OlBjYAUSjecTsBY7USkXQaqC44oRFhiMZzG1im/AxNpxNHw18W4BD+pyKsarZ2wUXacF+iMFe+N1pD3okZGYdVbr5Z4GKWzE0Tv8uYFR45iLCVLn/vNDJTSrZ1FC7F4WdE8ev1w2LR2sQsHIm1p+r5crOvYbFo1pfu3hd/BuMQXrbOp3XA3POfpeUl/IP9Fu3SZr8beDcX0byqCrTZPZ2rQDvX8/K5iO4RvDGymiCqycmEKlbJySqiOpkkqnsk2kksqYLDqUhKQqr5JHTspR64mVna5LSAhJ6XPi43vEQSxzF3cDDnxElKwrmJ74RDwcsvaBqJ8uBWQyKLlXjp0+hRo0xNz16eiYmequMsQZ4q0qx9H+vLEZb6VxQ2tJq//y81Zh1oMoxFKVaZhCZR+jidiE3mwn3pN752uGRqOlYd/elS4pa+Pu2JkUEkm00GBSGN6waFkDhOhqBjxrKtyJvj7s7x9jZqeW/fBO/P7EuTHcCJtYeIjQ1gx3LiXc677JrgjQW4CgR5xAY8U/Vcs2cmnlW79xPe7+LE75o4v29ifB8nNsxM3vWad2AC7+DrLrmZfPfrgoMTCg781kA4SZIHDTfss1Th3WUWRo1BjBIHuWFMFXP7bIa0MtuSeYuhNACcG3/wOahCawCvAbgsQJ2r82SQ688LNNSX2WCnHx5e5PweHgFcmgS8322dhlyMJw6zOX1f/QqL1wi5l1fsCMj5Zf8HNcVhr3q12Xi5MUDZusRaAo2/WXrCsd98wfJXdejRm72DUlYbDBrgrS8rrMab1V44dpmK83jVe30zozeghWjEI7aBgbplLFk3Yhhgeg1bgYzN8GaNNc1GpGAjEvPsAv1qTZi+QYfI7mRZN4l0VnPJ6NuNZUy09Lpea4PG20sRU4EYSGCTrRowf48wYsVgCgkGcZnViKzUkc+mF1lw2ES5kRW+AVNjWJk1IEA4aWRPU2yjXtLrAToaABMa9rSUQSISR5atYcAtx3VIx3DACXjLwZoOBrWQYnSACYVwWjqgpDJwbVKoYJbhGZRyACGHEFvZsnZhyxjRMmQUSyCwiubshGYFq9eotKKaqON4X6A/106166d1Up3rC6nVrt8xQC2kBjqA1Qh9TKjBdrRVDdGQYnWcgRg4UIcod5yFHxH0l/qpfr3/wTgMppe0bj7FUJJ076Dncymuvk9ACfS1yVqgj2JSzHPgtsBBA5hbA04sww2gtxIaoV+E4qvFPHgVEAkWvNdNGUqkxPGBdvMLCQ3FGGF0FwWvAtZ6lA7gGqPQyiDSVREbUG6gE6Euh3frse8nhhSKQxNckIuwMTOjWXRfU6IN15QpkEa8JHRMJUoyOio7PkHszqPzFJ1ZSwgJUYKmTFaoxAE6oeJ7q8HoTs9h96DqSbzbnCfQOcC+08X0ORwAzWJIuDWhNAqtRefxsWFw7yl0ij9Nj/QwWMNG7GvKf0bqBhAqFMtWOPtarIaopBgftOpxU0HBrdwh5I6z8CPC4KV+1M/3PxiHwfSqNgrNZ0qSHhUGczNQBr8pDaXxW9NROruYiZj3gMXZH1kb/xowTBJwPHg38tUiDa8CAoGs36/luBIpGZ0B3uD3DF5SqCNgEihm/JxDd2EUZCdRBygGJsYHgLWh5lI3D6a7EYRNkAsdCrIuWOE1RiT1KSY+Rcwhxwy4E+BVjm3EuAERzRznSKjqDM8JGzBmlQHgeQDPHmrxgodoyAhaJFoKgw82AA4fZ/KyxKtQ2R8tQnx0IhuxNHE74BWTUN6CqItbC6++hPJHKXTxwML146uvyswZHPw39h6MP4yt1v776fvPw4YyY5vRlzp5yX9sH3HJk9K2UpA3NExuIBo6cjoCB/c5v/3YowuP2uc3gDwOUg+PSR+xfMfg0xsJqNSrtJGXmvOGh38ZEkyfA/7PhbPipxQvXRGDIf8n+tvOBzhpNv7vt0QPathMxTfPnhJrmMKTn1I81VM4um3bkzz91eycAVQyw+3HxW2H/ua+Xy2LWkUIwaSG6mOXGUxoBTnLXsvAbrMggggn0+Tj6jhpr4UKTCAIPMe0QgFVQ+SH8HEyITVni7qNcvNJGQgjDLkoboJIKgO2Y24RmmSSvhNVi71EMleySAn9qBoDQWjgS9tXZAWLMTCWWxh0ALYfauSIKBAJukAF3QLL2NPA1ohz4LBJWuBUy/rAZZvzgVu0fAOPVUUHPs1SjvYHgTir7vUFdbu7HMVKzKIgISJWjgnnHzqmrIIIXBIBoWPpc/NIFClzqYoTUuwICtdS1vBtXIwK1eLKKDKMp70rV5K6UH6QikjIn6dCAV98xeT8inXXRPnt96rOZRDYpSvI8Cjg5/4ff2xhJjbqyb7Ax6J3X8TcpzkEWzcSrp9Z3jBbkQrxmkTNiL0pb5OrhDV0MBL2uYP4CID+GwW8KjYSb3j1AKlRy8jzXSGmboew3wxHfClIcRfOENvRMlUlzlqVNBVQGddGirDSZMU5aTnexlnN3MTSWuC6kCuuHBVTFaS+pKVHF4jBgSHFzWluji3VmQkRmqoNEgGSUFXKJ7BxAqjQFRlBRAEjaQQmLlFKTCcpyfEK9KcYEVZm1wkGId4/3crP7Iap3BT0Ly0gI6KqewMoKJ/GSEe0IqGZTVpWhk/RfFPeGFNmCt1yCiLujpiEKyV73NSny2cEOEAAAAA=) format("woff2");
+            unicode-range: U+2190-21FF, U+2500-259F, U+25A0-25FF;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            font-weight: 700;
+            font-display: block;
+            src: url(data:font/woff2;base64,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) format("woff2");
+            unicode-range: U+2190-21FF, U+2500-259F, U+25A0-25FF;
+        }
+
         :root {
-            --term-main: #e4e4e7;
+            --bg: #0a0a0a;
+            --panel: #111111;
+            --panel-hover: #161616;
+            --text: #e6e6e6;
+            --text-2: #b3b3b3;
+            --gray-1: #999999;
+            --gray-2: #808080;
+            --gray-3: #666666;
+            --red: #B3141F;       /* deep crimson: frames, rails, fills, the name */
+            --red-2: #E03A44;     /* readable red for small text (4.6:1 on the page) */
+
+            --term-main: var(--text);
             --term-bright: #ffffff;
-            --term-text: #a8a8b3;
-            --term-dim: #7d7d88;
-            --term-accent: #38bdf8;
-            --term-accent-2: #38bdf8;
-            --term-accent-2-soft: rgba(56, 189, 248, 0.1);
-            --term-accent-soft: rgba(56, 189, 248, 0.1);
-            --term-status: #38bdf8;
-            --term-bg: #070708;
-            --panel-bg: rgba(22, 22, 26, 0.55);
-            --panel-bg-hover: rgba(22, 22, 26, 0.85);
-            --panel-border: rgba(63, 63, 70, 0.6);
-            --panel-border-hover: rgba(56, 189, 248, 0.5);
+            --term-text: var(--text-2);
+            --term-dim: var(--gray-1);
+            --term-accent: var(--red);
+            --term-accent-2: var(--red-2);
+            --term-accent-2-soft: rgba(179, 20, 31, 0.14);
+            --term-accent-soft: rgba(179, 20, 31, 0.14);
+            --term-status: var(--red-2);
+            --term-bg: var(--bg);
+            --panel-bg: var(--panel);
+            --panel-bg-hover: var(--panel-hover);
+            --panel-border: rgba(128, 128, 128, 0.45);
+            --panel-border-hover: rgba(179, 20, 31, 0.7);
             --radius: 10px;
 
             --font-main: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -37,754 +66,692 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
             margin: 0;
+            background: var(--bg);
+            color: var(--text-2);
             font-family: var(--font-main);
-            background:
-                radial-gradient(ellipse 70% 40% at 30% -5%, rgba(56, 189, 248, 0.07), transparent 70%),
-                radial-gradient(ellipse 60% 40% at 90% 0%, rgba(56, 189, 248, 0.05), transparent 70%),
-                var(--term-bg);
-            background-attachment: fixed;
-            color: var(--term-main);
-            line-height: 1.6;
-            font-size: 14px;
-            letter-spacing: 0.2px;
-            overflow-x: hidden;
+            font-size: var(--fs);
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            --fs: 15px;
         }
 
         ::selection {
-            background: rgba(56, 189, 248, 0.3);
-            color: var(--term-bright);
+            background: var(--red);
+            color: #ffffff;
         }
 
-        /* Faint grid backdrop */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(161, 161, 170, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(161, 161, 170, 0.045) 1px, transparent 1px);
-            background-size: 44px 44px;
-            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
-                    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #333333 var(--bg);
         }
 
-        /* Drifting node network in the background; reacts to the cursor */
-        .bg-net {
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #333333; border: 3px solid var(--bg); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible {
+            outline: 1px dashed var(--red-2);
+            outline-offset: 4px;
+        }
+
+        /* Spider-web background canvas (drawn by the script) */
+        .bg-web {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            height: 100lvh;
+            z-index: 0;
             pointer-events: none;
         }
 
-        /* While playing with the network: no accidental text selection */
-        .net-grab,
-        .net-grab * {
-            cursor: grabbing !important;
-            -webkit-user-select: none;
-                    user-select: none;
-        }
-
-        a:focus-visible {
-            outline: 2px solid var(--term-accent);
-            outline-offset: 3px;
-        }
-
-        /* Container Layout */
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 920px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 24px 40px;
         }
 
-        /* Header */
+        /* ── Header ─────────────────────────────────────────── */
         header {
-            padding: 96px 0 36px 0;
+            padding: 64px 0 34px;
         }
 
-        .header-title {
-            font-size: clamp(30px, 6vw, 44px);
-            font-weight: 700;
-            color: var(--term-bright);
-            margin: 0 0 20px 0;
-            letter-spacing: 0;
-            line-height: 1.15;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
-        }
-
-        .header-title::before {
-            content: ">";
-            color: var(--term-accent);
-            font-weight: 500;
-        }
-
-        .header-title::after {
-            content: "";
-            width: 0.5em;
-            height: 0.95em;
-            background: var(--term-accent);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
-            animation: blink 1.1s steps(1) infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        /* Name types itself out once on load */
-        .typed {
-            display: inline-block;
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
             overflow: hidden;
+            clip: rect(0, 0, 0, 0);
             white-space: nowrap;
-            width: calc(var(--n, 12) * 1ch);
-            animation: type 0.9s steps(var(--n, 12)) 0.3s backwards;
+            border: 0;
         }
 
-        @keyframes type {
-            from { width: 0; }
-        }
-
-        .header-meta .meta-line {
-            flex-wrap: wrap;
-        }
-
-        .meta-sep {
-            color: rgba(56, 189, 248, 0.5);
+        .ascii-name {
+            display: block;
+            width: 100%;
+            margin: 0 0 18px;
         }
 
         .header-meta {
-            color: var(--term-dim);
-            font-size: 13px;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
+            gap: 6px;
         }
 
-        .header-meta span {
+        .status {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 1ch;
+            color: var(--text);
+            font-weight: 700;
+            letter-spacing: 0.02em;
         }
 
-        .header-meta .status {
-            color: #bae6fd;
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 5px 14px 5px 12px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 500;
+        .meta-line {
+            color: var(--gray-1);
         }
 
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            background: var(--term-status);
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px var(--term-status);
-            animation: pulse 2.4s ease-in-out infinite;
+        .meta-sep {
+            color: var(--red);
+            margin: 0 1ch;
         }
 
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6), 0 0 8px var(--term-status); }
-            50% { box-shadow: 0 0 0 5px rgba(56, 189, 248, 0), 0 0 8px var(--term-status); }
+
+        /* ── ASCII box frames ───────────────────────────────────
+           A framed element is a 3-column grid: corner | edge | corner.
+           Rows: top border, (stacked title), body, bottom border.
+           Glyphs come from custom properties set by .fr-i-<style> (idle)
+           and .fr-h-<style> (hover), generated from AsciiCore.FRAME_STYLES. */
+        .framed {
+            --fr-lh: 1.25em;
+            --fr-color: var(--gray-2);
+            --tl: var(--tl-i); --tr: var(--tr-i); --bl: var(--bl-i); --br: var(--br-i);
+            --h: var(--h-i); --v: var(--v-i);
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: 1ch minmax(0, 1fr) 1ch;
+            grid-template-rows: auto auto 1fr auto;
         }
 
-        /* Navigation: floating pill */
-        nav {
-            position: sticky;
-            top: 14px;
-            z-index: 100;
+        /* Card background, inset to the middle of the border glyphs so nothing shows outside the frame */
+        .framed::after {
+            content: "";
+            position: absolute;
+            inset: calc(var(--fr-lh) / 2) 0.5ch;
+            z-index: -1;
+            background-color: var(--panel);
+            background-image: linear-gradient(rgba(179, 20, 31, 0.12), rgba(179, 20, 31, 0.12));
+            background-repeat: no-repeat;
+            background-size: 0% 100%;
+            transition: background-size 0.5s steps(10), background-color 0.2s ease;
+        }
+
+        .fr-p {
+            display: block;
+            position: relative;
+            color: var(--fr-color);
+            line-height: var(--fr-lh);
+            white-space: pre;
+            overflow: hidden;
+            user-select: none;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .fr-tl { grid-area: 1 / 1; }
+        .fr-top { grid-area: 1 / 2; }
+        .fr-tr { grid-area: 1 / 3; }
+        .fr-l { grid-area: 2 / 1 / 4 / 2; }
+        .fr-r { grid-area: 2 / 3 / 4 / 4; }
+        .fr-bl { grid-area: 4 / 1; }
+        .fr-bottom { grid-area: 4 / 2; }
+        .fr-br { grid-area: 4 / 3; }
+        .fr-body { grid-area: 3 / 2; min-width: 0; }
+
+        .fr-tl::before { content: var(--tl); }
+        .fr-tr::before { content: var(--tr); }
+        .fr-bl::before { content: var(--bl); }
+        .fr-br::before { content: var(--br); }
+
+        /* Edges: long repeated strings, clipped, positioned out of flow so they never size the card */
+        .fr-top::before, .fr-bottom::before, .fr-dash::before {
+            content: var(--h);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .fr-l::before, .fr-r::before {
+            content: var(--v);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Title row inside the top border: ─ Title ───────── Label ─ */
+        .fr-head {
+            grid-area: 1 / 2;
             display: flex;
-            gap: 4px;
-            width: fit-content;
-            max-width: 100%;
-            margin-top: 4px;
-            padding: 5px;
-            background: rgba(10, 10, 12, 0.72);
-            -webkit-backdrop-filter: blur(14px) saturate(140%);
-                    backdrop-filter: blur(14px) saturate(140%);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            border-radius: 999px;
-            box-shadow:
-                0 12px 32px -12px rgba(0, 0, 0, 0.85),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05),
-                0 0 26px -10px rgba(56, 189, 248, 0.5);
+            align-items: center;
+            min-width: 0;
+            line-height: var(--fr-lh);
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .fr-has-head:not(.fr-stack) > .fr-top { visibility: hidden; }
+
+        .fr-dash {
+            flex: none;
+            align-self: stretch;
+            width: 1ch;
+        }
+
+        .fr-lead { margin-right: 1ch; }
+        .fr-fill { flex: 1 1 0; min-width: 2ch; margin-left: 1ch; }
+        .fr-tail { margin-left: 1ch; }
+
+        /* Narrow: title and label drop inside the card as its first line */
+        .fr-stack > .fr-head {
+            grid-area: 2 / 2;
+            flex-wrap: wrap;
+            column-gap: 1.5ch;
+            row-gap: 2px;
+            white-space: normal;
+            padding: 0.9em 2ch 0;
+            line-height: 1.5;
+        }
+
+        .fr-stack > .fr-head > .fr-dash { display: none; }
+
+        /* Interactive frames: heavier/double glyphs, red, terminal fill sweep */
+        .fr-fx:hover, .fr-fx:focus-within {
+            --fr-color: var(--red);
+            --tl: var(--tl-h); --tr: var(--tr-h); --bl: var(--bl-h); --br: var(--br-h);
+            --h: var(--h-h); --v: var(--v-h);
+        }
+
+        .fr-fx:hover::after, .fr-fx:focus-within::after {
+            background-color: var(--panel-hover);
+            background-size: 100% 100%;
+        }
+
+        /* Fallback when scripts are off: the name as plain text, plain borders */
+        html:not(.js) h1.sr-only {
+            position: static;
+            width: auto;
+            height: auto;
+            margin: 0 0 18px;
+            overflow: visible;
+            clip: auto;
+            white-space: normal;
+            font-size: clamp(2.2rem, 7vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--red);
+        }
+
+        html:not(.js) .ascii-name { display: none; }
+
+        html:not(.js) .experience-card, html:not(.js) .project-card, html:not(.js) .contact-item {
+            border: 1px solid #333333;
+            padding: 16px 20px;
+            background: var(--panel);
+        }
+
+        /* ── Navigation ─────────────────────────────────────── */
+        nav.framed {
+            position: sticky;
+            top: 10px;
+            z-index: 10;
+            margin: 0 0 8px;
+            --fr-color: #4d4d4d;
+        }
+
+        nav.framed::after {
+            background-color: rgba(10, 10, 10, 0.9);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        nav .fr-body {
+            position: relative;
+            display: flex;
+            gap: 0.5ch;
+            padding: 0.55em 1ch;
             overflow-x: auto;
             scrollbar-width: none;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        nav:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow:
-                0 12px 32px -12px rgba(0, 0, 0, 0.85),
-                inset 0 1px 0 rgba(255, 255, 255, 0.06),
-                0 0 32px -8px rgba(56, 189, 248, 0.6);
-        }
-
-        nav::-webkit-scrollbar {
-            display: none;
-        }
+        nav .fr-body::-webkit-scrollbar { display: none; }
 
         nav a {
             position: relative;
             z-index: 1;
-            color: var(--term-dim);
-            text-decoration: none;
-            font-size: 13px;
-            padding: 7px 16px;
-            border-radius: 999px;
+            flex: none;
+            padding: 0.15em 1.5ch;
+            color: var(--gray-1);
             white-space: nowrap;
-            transition: color 0.25s ease, background 0.25s ease;
+            transition: color 0.2s ease;
         }
 
-        nav a .nav-num {
-            color: rgba(56, 189, 248, 0.55);
-            transition: color 0.25s ease, text-shadow 0.25s ease;
+        nav a:hover { color: var(--text); }
+
+        nav a.active { color: var(--red-2); }
+
+        .nav-num {
+            color: var(--red-2);
         }
 
-        nav a:hover {
-            color: var(--term-bright);
-            background: rgba(255, 255, 255, 0.05);
-        }
+        nav a.active .nav-num { color: var(--red-2); }
 
-        nav a:hover .nav-num,
-        nav a.active .nav-num {
-            color: var(--term-accent);
-            text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
-        }
-
-        nav a.active {
-            color: var(--term-bright);
-        }
-
-        nav a.active:hover {
-            background: transparent;
-        }
-
-        nav a:focus-visible {
-            outline-offset: -2px;
-        }
-
-        /* Glowing pill that slides to the active link */
+        /* Active item: a slab of ▓ shading that slides between links */
         .nav-indicator {
             position: absolute;
-            top: 5px;
-            bottom: 5px;
+            top: 0.55em;
+            bottom: 0.55em;
             left: 0;
             width: 0;
-            border-radius: 999px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.07));
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            box-shadow: 0 0 16px -3px rgba(56, 189, 248, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.12);
+            overflow: hidden;
+            background: rgba(179, 20, 31, 0.12);
+            box-shadow: inset 0 -2px 0 var(--red);
             pointer-events: none;
-            opacity: 0;
-            transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s ease;
+        }
+
+        .nav-indicator::before {
+            content: "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            line-height: 1;
+            font-size: 1.6em;
+            color: rgba(179, 20, 31, 0.09);
+            white-space: pre;
         }
 
         .nav-indicator.ready {
-            opacity: 1;
+            transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
         }
 
-        /* Sections */
+        /* ── Sections and headings ──────────────────────────── */
         section {
-            padding: 56px 0;
-            scroll-margin-top: 84px;
+            margin-top: 64px;
         }
 
+        /* ── ABOUT_ME ──────────────────────── */
         h2 {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--term-accent);
-            text-transform: uppercase;
-            margin: 0 0 28px 0;
-            letter-spacing: 2.5px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 1ch;
+            margin: 0 0 26px;
+            font-size: var(--fs);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--red-2);
+            white-space: nowrap;
+            overflow: hidden;
         }
 
         h2::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            background: var(--term-accent);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
-            flex-shrink: 0;
+            content: "──";
+            color: var(--gray-3);
+            letter-spacing: 0;
         }
 
         h2::after {
-            content: "";
+            content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
             flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--panel-border), transparent);
+            min-width: 0;
+            overflow: hidden;
+            color: var(--gray-3);
+            letter-spacing: 0;
         }
 
+        /* About: plain text with a │ gutter */
         .about-text {
-            color: var(--term-text);
-            font-size: 15px;
-            line-height: 1.85;
-            max-width: 720px;
-            margin: 0;
-            padding-left: 20px;
-            border-left: 2px solid rgba(56, 189, 248, 0.35);
-        }
-
-        /* Shared card styling */
-        .experience-card,
-        .project-card,
-        .contact-item {
-            /* Terminal-fill hover: a chunky left-to-right fill layered over the panel colour */
-            --fill: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.03));
-            background: var(--fill) left / 0% 100% no-repeat, var(--panel-bg);
-            transition: background-size 0.45s steps(10), background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease;
-        }
-
-        .experience-card,
-        .project-card {
             position: relative;
-            border: 1px solid var(--panel-border);
-            border-radius: var(--radius);
-            padding: 24px;
+            margin: 0;
+            padding: 0 0 0 3ch;
+            max-width: 72ch;
+            color: var(--text-2);
+            overflow: hidden;
         }
 
-        .experience-card:hover,
-        .project-card:hover,
-        .contact-item:hover {
-            background-size: 100% 100%;
-            background-color: var(--panel-bg-hover);
-        }
-
-        /* Cards also get an accent bar that steps down the left edge (extra background layer) */
-        .experience-card,
-        .project-card {
-            --bar: linear-gradient(var(--term-accent), var(--term-accent));
-            background:
-                var(--bar) left center / 2px 0% no-repeat,
-                var(--fill) left / 0% 100% no-repeat,
-                var(--panel-bg);
-        }
-
-        .experience-card:hover,
-        .project-card:hover {
-            background-size: 2px calc(100% - 20px), 100% 100%;
-        }
-
-        /* Blue corner brackets snap out around cards and contact buttons */
-        .experience-card::after,
-        .project-card::after,
-        .contact-item::after {
-            --c: var(--term-accent);
-            --s: 14px;
-            content: "";
+        .about-text::before {
+            content: var(--v-i);
             position: absolute;
-            inset: 8px;
-            pointer-events: none;
-            opacity: 0;
-            background:
-                linear-gradient(var(--c), var(--c)) top left / var(--s) 2px,
-                linear-gradient(var(--c), var(--c)) top left / 2px var(--s),
-                linear-gradient(var(--c), var(--c)) top right / var(--s) 2px,
-                linear-gradient(var(--c), var(--c)) top right / 2px var(--s),
-                linear-gradient(var(--c), var(--c)) bottom left / var(--s) 2px,
-                linear-gradient(var(--c), var(--c)) bottom left / 2px var(--s),
-                linear-gradient(var(--c), var(--c)) bottom right / var(--s) 2px,
-                linear-gradient(var(--c), var(--c)) bottom right / 2px var(--s);
-            background-repeat: no-repeat;
-            transition: inset 0.25s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.2s ease;
-        }
-
-        .contact-item::after {
-            --s: 9px;
-        }
-
-        .experience-card:hover::after,
-        .project-card:hover::after,
-        .contact-item:hover::after {
-            inset: -7px;
-            opacity: 1;
-        }
-
-        /* "$ " prompt types in front of card titles */
-        .project-title::before,
-        .exp-role::before {
-            content: "$ ";
-            color: var(--term-accent);
-            display: inline-block;
-            width: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1ch;
             overflow: hidden;
             white-space: pre;
-            vertical-align: bottom;
-            transition: width 0.2s steps(2);
+            line-height: 1.25em;
+            color: var(--red);
+            opacity: 0.75;
         }
 
-        .project-card:hover .project-title::before,
-        .experience-card:hover .exp-role::before {
-            width: 2ch;
-        }
-
-        .label {
-            display: inline-block;
-        }
-
-        /* Experience Section (timeline) */
+        /* ── Experience timeline ────────────────────────────── */
         .experience-list {
-            --rail: 32px;   /* space reserved left of the cards */
-            --line-x: 8px;  /* horizontal centre of the timeline line */
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            padding-left: var(--rail);
+            gap: 22px;
+            padding-left: 4ch;
         }
 
-        .experience-list::before {
-            content: "";
-            position: absolute;
-            left: var(--line-x);
-            transform: translateX(-50%);
-            top: 30px;
-            bottom: 30px;
-            width: 2px;
-            background: linear-gradient(var(--term-accent), var(--panel-border) 40%, rgba(63, 63, 70, 0.2));
-        }
+        .experience-card { position: relative; }
 
+        /* The rail: one column of │ glyphs per card, running from just below the card's asterisk
+           to just above the next card's asterisk. Nothing opaque, so the background shows through. */
         .experience-card::before {
-            content: "";
+            content: var(--v-i);
             position: absolute;
-            /* Same centre as the line: offset back across the rail and the card's 1px border */
-            left: calc(var(--line-x) - var(--rail) - 1px);
-            transform: translateX(-50%);
-            top: 28px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--term-bg);
-            border: 2px solid var(--panel-border);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            left: -3ch;
+            top: 1.6em;
+            bottom: calc(-22px + 0.15em);
+            width: 1ch;
+            overflow: hidden;
+            white-space: pre;
+            line-height: 1.25em;
+            color: #3d3d3d;
+            pointer-events: none;
         }
 
-        .experience-card.current::before {
-            border-color: var(--term-accent);
-            background: var(--term-accent);
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15), 0 0 12px rgba(56, 189, 248, 0.6);
+        .experience-card:last-child::before {
+            bottom: 0;
         }
 
-        .experience-card:hover::before {
-            border-color: var(--term-accent);
+        /* Big asterisk on the rail, level with the card's top border (scaled about its own centre,
+           so it stays on the rail's column; JetBrains Mono's "*" is already vertically centred) */
+        .exp-node {
+            position: absolute;
+            left: -3ch;
+            top: 0;
+            width: 1ch;
+            line-height: var(--fr-lh, 1.25em);
+            text-align: center;
+            font-weight: 700;
+            color: var(--gray-1);
+            transform: scale(1.9);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .experience-card.current .exp-node {
+            color: var(--red-2);
+        }
+
+        .experience-card .fr-body {
+            padding: 0.9em 2ch 1.1em;
         }
 
         .exp-header {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
             flex-wrap: wrap;
-            gap: 10px 16px;
-            margin-bottom: 8px;
+            justify-content: space-between;
+            gap: 4px 2ch;
         }
 
-        .exp-role {
-            font-size: 17px;
+        .exp-header:empty { display: none; }
+
+        .exp-role, .project-title {
+            margin: 0;
+            font-size: var(--fs);
             font-weight: 700;
-            color: var(--term-bright);
-            margin: 0 0 4px 0;
+            color: var(--text);
+            letter-spacing: 0.01em;
+        }
+
+        /* "$ " prompt types in front of card titles on hover */
+        .exp-role::before, .project-title::before {
+            content: "$ ";
+            display: inline-block;
+            width: 0;
+            overflow: hidden;
+            vertical-align: bottom;
+            white-space: pre;
+            color: var(--red-2);
+            transition: width 0.25s steps(2);
+        }
+
+        .fr-fx:hover .exp-role::before, .fr-fx:focus-within .exp-role::before,
+        .fr-fx:hover .project-title::before, .fr-fx:focus-within .project-title::before {
+            width: 2ch;
         }
 
         .exp-company {
-            color: var(--term-accent-2);
-            font-weight: 500;
+            color: var(--text);
         }
 
         .exp-sep {
-            color: var(--term-dim);
-            margin: 0 4px;
+            margin: 0 1ch;
+            color: var(--red);
         }
 
-        .exp-type {
-            font-size: 12px;
-            color: var(--term-dim);
+        .exp-type, .exp-location {
+            color: var(--gray-1);
         }
 
-        .exp-date {
-            font-size: 11.5px;
-            color: var(--term-main);
+        .exp-date, .project-tag {
+            flex: none;
+            font-size: 0.87em;
+            color: var(--gray-1);
             white-space: nowrap;
-            padding: 3px 10px;
-            border: 1px solid var(--panel-border);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.02);
         }
 
-        .experience-card.current .exp-date {
-            color: var(--term-accent);
-            border-color: rgba(56, 189, 248, 0.35);
-            background: var(--term-accent-soft);
+        .exp-date::before, .project-tag::before { content: "[ "; color: var(--gray-3); }
+        .exp-date::after, .project-tag::after { content: " ]"; color: var(--gray-3); }
+
+        .fr-fx:hover .exp-date, .fr-fx:focus-within .exp-date,
+        .fr-fx:hover .project-tag, .fr-fx:focus-within .project-tag {
+            color: var(--red-2);
         }
 
         .exp-location {
-            font-size: 12px;
-            color: var(--term-dim);
-            margin-bottom: 14px;
-        }
-
-        .exp-desc {
-            color: var(--term-text);
-            font-size: 13.5px;
-            line-height: 1.7;
-            margin: 0 0 18px 0;
+            font-size: 0.87em;
+            margin-top: 2px;
         }
 
         .exp-bullets {
-            margin: 0 0 18px 0;
-            padding: 0;
             list-style: none;
-            color: var(--term-text);
-            font-size: 13.5px;
-            line-height: 1.7;
+            margin: 14px 0 0;
+            padding: 0;
         }
 
         .exp-bullets li {
             position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
+            padding-left: 2.5ch;
+            margin-bottom: 6px;
+            font-size: 0.93em;
         }
 
         .exp-bullets li::before {
             content: "▹";
             position: absolute;
             left: 0;
-            color: var(--term-accent);
+            color: var(--red);
         }
 
         .tags-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 4px 1.5ch;
+            margin-top: 14px;
         }
 
         .skill-tag {
-            font-size: 11px;
-            color: var(--term-text);
-            border: 1px solid rgba(113, 113, 122, 0.3);
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.02);
-            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            font-size: 0.82em;
+            color: var(--gray-1);
+            white-space: nowrap;
         }
 
-        .skill-tag:hover {
-            color: var(--term-accent);
-            border-color: rgba(56, 189, 248, 0.4);
-            background: var(--term-accent-soft);
-        }
+        .skill-tag::before { content: "[ "; color: var(--gray-3); }
+        .skill-tag::after { content: " ]"; color: var(--gray-3); }
 
-        /* Projects Grid */
+        /* ── Projects ───────────────────────────────────────── */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
         }
 
-        .project-card {
+        /* First project spans the full width */
+        .projects-grid > .project-card:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .project-card .fr-body {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 18px;
+            padding: 0.9em 2ch 1.1em;
         }
 
         .project-header {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
             flex-wrap: wrap;
-            gap: 8px 12px;
-            margin-bottom: 14px;
+            justify-content: space-between;
+            gap: 4px 2ch;
         }
 
-        .project-title {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--term-bright);
-            word-break: break-word;
-            transition: color 0.2s ease;
-        }
-
-        .project-card:hover .project-title {
-            color: var(--term-accent);
-        }
-
-        .project-tag {
-            font-size: 11px;
-            color: var(--term-accent-2);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            background: var(--term-accent-2-soft);
-            padding: 2px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
+        .project-header:empty { display: none; }
 
         .project-desc {
-            color: var(--term-text);
-            font-size: 13.5px;
-            line-height: 1.7;
-            margin: 0 0 22px 0;
+            margin: 0;
+            font-size: 0.93em;
         }
 
         .project-link {
             align-self: flex-start;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--term-main);
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 7px 14px;
-            border: 1px solid var(--panel-border);
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.03);
-            transition: all 0.2s ease;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.93em;
+            transition: color 0.2s ease;
         }
 
-        /* Make the whole card clickable */
-        .project-link::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: var(--radius);
-        }
+        .project-link::before { content: "[ "; color: var(--gray-3); font-weight: 400; }
+        .project-link::after { content: " ]"; color: var(--gray-3); font-weight: 400; }
 
-        .arrow {
+        .project-link .arrow, .contact-item .arrow {
             display: inline-block;
-            transition: transform 0.2s ease;
+            color: var(--red);
+            transition: transform 0.2s steps(2);
         }
 
-        .project-card:hover .project-link {
-            background: var(--term-accent);
-            color: var(--term-bg);
-            border-color: var(--term-accent);
+        .fr-fx:hover .project-link, .project-link:focus-visible {
+            color: var(--red-2);
         }
 
-        .project-card:hover .arrow,
-        .contact-item:hover .arrow {
-            transform: translateX(4px);
+        .project-link:hover .arrow, .project-link:focus-visible .arrow,
+        .contact-item:hover .arrow, .contact-item:focus-visible .arrow {
+            transform: translateX(1ch);
         }
 
-        /* Contact & Links */
+        /* ── Contact ────────────────────────────────────────── */
         .contact-links {
             display: flex;
-            gap: 14px;
             flex-wrap: wrap;
+            gap: 16px 3ch;
         }
 
         .contact-item {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--term-bright);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            border: 1px solid var(--panel-border);
-            padding: 14px 22px;
-            border-radius: 8px;
+            display: inline-grid;
+            grid-template-columns: 1ch auto 1ch;
+            max-width: 100%;
+            color: var(--text);
+            font-weight: 700;
         }
 
-        .contact-item:hover {
-            border-color: var(--term-accent);
-            color: var(--term-accent);
+        .contact-item .fr-body {
+            padding: 0.35em 2ch;
         }
 
+        .contact-item:hover, .contact-item:focus-visible {
+            color: var(--red-2);
+            outline: none;
+        }
+
+        /* ── Footer ─────────────────────────────────────────── */
         footer {
-            margin-top: 24px;
-            padding: 48px 0 64px;
-            text-align: center;
-            color: var(--term-dim);
-            font-size: 12px;
-            letter-spacing: 1.5px;
-            border-top: 1px dashed var(--panel-border);
+            margin-top: 80px;
+            padding-top: 18px;
+            color: var(--gray-2);
+            font-size: 0.87em;
         }
 
-        /* Scroll reveal (only when JS is available) */
+        footer p {
+            margin: 0;
+        }
+
+
+        /* ── Scroll reveal ──────────────────────────────────── */
         .js .reveal:not(.visible) {
             opacity: 0;
         }
 
         .reveal.visible {
-            animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-            animation-delay: var(--d, 0s);
+            animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) backwards;
         }
 
         @keyframes rise {
             from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: none; }
+        }
+
+        /* ── Small screens ──────────────────────────────────── */
+        @media (max-width: 720px) {
+            .projects-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            body { --fs: 14px; }
+            .container { padding: 0 16px 32px; }
+            header { padding-top: 40px; }
+            section { margin-top: 52px; }
+            .experience-list { padding-left: 3ch; }
+            .experience-card::before, .exp-node { left: -2.5ch; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
+                animation: none !important;
+                transition: none !important;
             }
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 640px) {
-            .container {
-                padding: 0 16px;
-            }
-            header {
-                padding: 56px 0 28px 0;
-            }
-            section {
-                padding: 44px 0;
-            }
-            nav {
-                top: 10px;
-            }
-            nav a {
-                font-size: 12px;
-                padding: 7px 12px;
-            }
-            .experience-list {
-                --rail: 24px;
-                --line-x: 6px;
-            }
-            .experience-card,
-            .project-card {
-                padding: 20px;
-            }
-            .contact-item {
-                flex: 1 1 auto;
-                justify-content: center;
-            }
+            .js .reveal:not(.visible) { opacity: 1; }
         }
     </style>
 </head>
 <body>
-<canvas class="bg-net" aria-hidden="true"></canvas>
+<canvas class="bg-web" aria-hidden="true"></canvas>
 
 <div class="container">
     <header>
-        <h1 class="header-title"><span class="typed">Derin Ozturk</span></h1>
+        <h1 class="sr-only">Derin Ozturk</h1>
+        <canvas class="ascii-name" aria-hidden="true"></canvas>
         <div class="header-meta">
-            <span class="status"><span class="status-dot"></span> Cybersecurity Student</span>
+            <span class="status">Cybersecurity Student</span>
             <span class="meta-line">Sheridan College<span class="meta-sep">/</span>3rd Year<span class="meta-sep">/</span>Class of 2028</span>
         </div>
     </header>
@@ -799,32 +766,34 @@
 
     <section id="about">
         <h2>About_Me</h2>
-        <p class="about-text reveal">
-            I am a cybersecurity student focused on web application security, penetration testing, vulnerability research, and secure software development. I regularly work through security labs, compete in CTFs and hackathons, and build tooling to automate security analysis and system management. My favorite subject of all is web application security :D
+        <p class="about-text fr-i-single reveal">
+            I am a cybersecurity student focused on web application security, penetration testing, vulnerability research, and secure software development. I regularly work through security labs, compete in CTFs and hackathons, and build tooling to automate security analysis and system management. My favorite subject of all is web application security!
         </p>
     </section>
 
     <section id="experience">
         <h2>Log / Experience</h2>
-        <div class="experience-list">
+        <div class="experience-list fr-i-single">
 
             <div class="experience-card current reveal">
                 <div class="exp-header">
                     <div>
-                        <h3 class="exp-role">AI Researcher</h3>
+                        <h3 class="exp-role">AI Security Researcher</h3>
                         <span class="exp-company">Sheridan College</span><span class="exp-sep">&bull;</span><span class="exp-type">Contract Part-time</span>
                     </div>
                     <span class="exp-date">Sep 2026 - Present</span>
                 </div>
                 <div class="exp-location">Oakville, Ontario, Canada &bull; On-site</div>
                 <ul class="exp-bullets">
-                    <li>Ensuring accuracy and transparency in Generative AI through reasoning observability.</li>
+                    <li>Under Professor Yuchong Rachel Jiang, co-built a deliberately vulnerable Flask blog with a ticket system, seeded with XSS, SQLi and IDOR flaws.</li>
+                    <li>Wrote fix tickets for real flaws plus malicious prompt-injection tickets designed to trick models into adding new vulnerabilities, then ran Qwen and gpt-oss through an agent harness in network-isolated Docker.</li>
+                    <li>Scored each model on whether it fixed the reported flaws and resisted the malicious tickets, using automated attack tests, IDOR checks and Bandit static analysis.</li>
                 </ul>
                 <div class="tags-container">
-                    <span class="skill-tag">Research Skills</span>
+                    <span class="skill-tag">LLM Security Evaluation</span>
                     <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Generative AI</span>
-                    <span class="skill-tag">Observability</span>
+                    <span class="skill-tag">Prompt Injection Testing</span>
+                    <span class="skill-tag">Docker</span>
                 </div>
             </div>
 
@@ -957,288 +926,1137 @@
         <p>END OF LINE. &copy; 2026 Derin Ozturk</p>
     </footer>
 </div>
+<script id="ascii-core">
+/*
+ * AsciiCore: pure drawing/geometry logic for the page (no DOM), unit-tested in tests/.
+ *
+ * The extruded spinning name is ported from "extruded-word-spin" and lib/kit.js of
+ * ascii-magic-art (https://github.com/kailashsr38/ascii-magic-art), including its 5x7 font.
+ *   MIT License. Copyright (c) 2026 ASCII Magic (ascii-magic.com)
+ * Box-frame styles after ascii.rest (https://ascii.rest/box-frames/, https://github.com/bas3line/ascii).
+ *   MIT License. Copyright (c) 2026 bas3line (https://github.com/bas3line)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this
+ * software and associated documentation files (the "Software"), to deal in the Software
+ * without restriction, including without limitation the rights to use, copy, modify, merge,
+ * publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+ * to whom the Software is furnished to do so, subject to the following conditions:
+ * The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+ * PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+ * FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+ * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ * DEALINGS IN THE SOFTWARE.
+ */
+(function () {
+    const AsciiCore = {};
+    window.AsciiCore = AsciiCore;
+
+    /* ── shared helpers (from kit.js) ─────────────────────────────── */
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function gradient(stops, n) {
+        const toRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        const rgb = stops.map(toRgb);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+            const t = (i / (n - 1)) * (rgb.length - 1);
+            const j = Math.min(rgb.length - 2, Math.floor(t)), f = t - j;
+            const c = rgb[j].map((v, k) => Math.round(lerp(v, rgb[j + 1][k], f)));
+            out.push('#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''));
+        }
+        return out;
+    }
+    function rotX([x, y, z], a) { const c = Math.cos(a), s = Math.sin(a); return [x, y * c - z * s, y * s + z * c]; }
+    function rotY([x, y, z], a) { const c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, y, -x * s + z * c]; }
+
+    /** A character grid with a colour key per cell and a z-buffer. */
+    class Grid {
+        constructor(cols, rows) {
+            this.cols = cols; this.rows = rows;
+            this.ch = new Array(cols * rows).fill(' ');
+            this.co = new Array(cols * rows).fill(' ');
+            this.z = new Float32Array(cols * rows);
+            this.clear();
+        }
+        clear() { this.ch.fill(' '); this.co.fill(' '); this.z.fill(-Infinity); return this; }
+        inside(x, y) { return x >= 0 && y >= 0 && x < this.cols && y < this.rows; }
+        set(x, y, ch, co) {
+            x = Math.floor(x); y = Math.floor(y);
+            if (!this.inside(x, y)) return;
+            const i = x + y * this.cols;
+            this.ch[i] = ch; if (co !== undefined) this.co[i] = co;
+        }
+        setZ(x, y, z, ch, co) {
+            x = Math.floor(x); y = Math.floor(y);
+            if (!this.inside(x, y)) return;
+            const i = x + y * this.cols;
+            if (z <= this.z[i]) return;
+            this.z[i] = z; this.ch[i] = ch; if (co !== undefined) this.co[i] = co;
+        }
+    }
+    AsciiCore.Grid = Grid;
+
+    /* ── extruded spinning name (port of extruded-word-spin) ──────── */
+    const FONT7 = {
+        A: '.###.|#...#|#...#|#####|#...#|#...#|#...#', B: '####.|#...#|#...#|####.|#...#|#...#|####.',
+        C: '.###.|#...#|#....|#....|#....|#...#|.###.', D: '####.|#...#|#...#|#...#|#...#|#...#|####.',
+        E: '#####|#....|#....|####.|#....|#....|#####', F: '#####|#....|#....|####.|#....|#....|#....',
+        G: '.###.|#...#|#....|#.###|#...#|#...#|.####', H: '#...#|#...#|#...#|#####|#...#|#...#|#...#',
+        I: '#####|..#..|..#..|..#..|..#..|..#..|#####', J: '..###|...#.|...#.|...#.|#..#.|#..#.|.##..',
+        K: '#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#', L: '#....|#....|#....|#....|#....|#....|#####',
+        M: '#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#', N: '#...#|##..#|#.#.#|#.#.#|#..##|#...#|#...#',
+        O: '.###.|#...#|#...#|#...#|#...#|#...#|.###.', P: '####.|#...#|#...#|####.|#....|#....|#....',
+        Q: '.###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#', R: '####.|#...#|#...#|####.|#.#..|#..#.|#...#',
+        S: '.###.|#...#|#....|.###.|....#|#...#|.###.', T: '#####|..#..|..#..|..#..|..#..|..#..|..#..',
+        U: '#...#|#...#|#...#|#...#|#...#|#...#|.###.', V: '#...#|#...#|#...#|#...#|#...#|.#.#.|..#..',
+        W: '#...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#', X: '#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#',
+        Y: '#...#|#...#|.#.#.|..#..|..#..|..#..|..#..', Z: '#####|....#|...#.|..#..|.#...|#....|#####',
+        ' ': '.....|.....|.....|.....|.....|.....|.....',
+    };
+    const GL7 = {};
+    for (const k in FONT7) GL7[k] = FONT7[k].split('|');
+
+    /** Rasterise text in the 5x7 font, one cell per font pixel. Lines split on "\n" are stacked and centred. */
+    AsciiCore.textMask = function (word) {
+        const LINE_GAP = 2;
+        const lines = String(word).toUpperCase().split('\n');
+        const lineW = lines.map((l) => l.length * 6 - 1);
+        const w = Math.max(...lineW), h = lines.length * 7 + (lines.length - 1) * LINE_GAP;
+        const m = new Uint8Array(w * h);
+        lines.forEach((line, r) => {
+            const ox = Math.floor((w - lineW[r]) / 2), oy = r * (7 + LINE_GAP);
+            [...line].forEach((c, k) => {
+                const gl = GL7[c] || GL7[' '];
+                for (let j = 0; j < 7; j++) for (let i = 0; i < 5; i++) {
+                    if (gl[j][i] === '#') m[ox + k * 6 + i + (oy + j) * w] = 1;
+                }
+            });
+        });
+        return { w, h, m, at: (x, y) => (x >= 0 && y >= 0 && x < w && y < h ? m[x + y * w] : 0) };
+    };
+
+    /** Sample points on every exposed face of every voxel: [x, y, z, normal, face(1)/side(0)]. */
+    AsciiCore.voxelPoints = function (M, depth = 1.6, S = 5) {
+        const pts = [], W = M.w, H = M.h;
+        const add = (fx, fy, fz, n, face) => pts.push([fx - W / 2, H / 2 - fy, fz, n, face]);
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            if (!M.at(x, y)) continue;
+            for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) {
+                const u = (i + 0.5) / S, v = (j + 0.5) / S;
+                add(x + u, y + v, depth / 2, [0, 0, 1], 1);
+                add(x + u, y + v, -depth / 2, [0, 0, -1], 1);
+                const wz = (v - 0.5) * depth;
+                if (!M.at(x - 1, y)) add(x, y + u, wz, [-1, 0, 0], 0);
+                if (!M.at(x + 1, y)) add(x + 1, y + u, wz, [1, 0, 0], 0);
+                if (!M.at(x, y - 1)) add(x + u, y, wz, [0, 1, 0], 0);
+                if (!M.at(x, y + 1)) add(x + u, y + 1, wz, [0, -1, 0], 0);
+            }
+        }
+        return pts;
+    };
+
+    /** Same look as the original for any word width: perspective distance grows with the word. */
+    AsciiCore.nameCamera = function (maskWidth) {
+        return { dist: 48 * maskWidth / 29, yawAmp: 0.62, scale: 2 };
+    };
+
+    const nameYaw = (t, cam) => Math.sin(t * 0.9) * cam.yawAmp;
+    const nameTilt = (t) => 0.25 + Math.sin(t * 0.6) * 0.12;
+    const ASPECT = 0.5 * 1.15; // cells are about twice as tall as wide
+
+    /** Offset in cells from the grid's centre point, for a rotated point. */
+    function nameOffset(p, cam) {
+        const k = cam.dist / (cam.dist - p[2]);
+        return [p[0] * cam.scale * k, -p[1] * cam.scale * ASPECT * k];
+    }
+
+    /** Grid size (and centre placement) that fits the swinging word over a full period. */
+    AsciiCore.nameGridSize = function (M, cam, depth = 1.6) {
+        const xs = [-M.w / 2, M.w / 2], ys = [-M.h / 2, M.h / 2], zs = [-depth / 2, depth / 2];
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let t = 0; t <= 21; t += 0.01) {
+            const ay = nameYaw(t, cam), ax = nameTilt(t);
+            for (const x of xs) for (const y of ys) for (const z of zs) {
+                const [dx, dy] = nameOffset(rotX(rotY([x, y, z], ay), ax), cam);
+                if (dx < minX) minX = dx; if (dx > maxX) maxX = dx;
+                if (dy < minY) minY = dy; if (dy > maxY) maxY = dy;
+            }
+        }
+        const m = 2;
+        const cols = Math.ceil(maxX - minX) + 2 * m + 1;
+        const cx = m - minX, cy = m - minY;
+        return { cols, rows: Math.ceil(cy + maxY) + m, cx, cy };
+    };
+
+    const SH = '░▒▓█';
+    const LIGHT = [0.32, 0.42, 0.85];
+
+    /** The name's rotation at time t (yaw, then tilt), worked out once per frame. */
+    AsciiCore.nameFrame = function (t, cam) {
+        const ay = nameYaw(t, cam), ax = nameTilt(t);
+        return { cy: Math.cos(ay), sy: Math.sin(ay), cx: Math.cos(ax), sx: Math.sin(ax) };
+    };
+
+    /** Project one sample point at time t; null when it faces away. Pass frame to skip the per-point trig. */
+    AsciiCore.projectNamePoint = function (pt, t, cam, size, frame) {
+        const F = frame || AsciiCore.nameFrame(t, cam);
+        const n = pt[3];
+        // normal: rotY then rotX
+        const nx = n[0] * F.cy + n[2] * F.sy, nz1 = -n[0] * F.sy + n[2] * F.cy;
+        const ny = n[1] * F.cx - nz1 * F.sx, nz = n[1] * F.sx + nz1 * F.cx;
+        if (nz < -0.05) return null;
+        const px = pt[0] * F.cy + pt[2] * F.sy, pz1 = -pt[0] * F.sy + pt[2] * F.cy;
+        const py = pt[1] * F.cx - pz1 * F.sx, pz = pt[1] * F.sx + pz1 * F.cx;
+        const k = cam.dist / (cam.dist - pz);
+        const lit = 0.2 + 0.8 * Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+        return { x: size.cx + px * cam.scale * k, y: size.cy - py * cam.scale * ASPECT * k, z: pz, lit, face: pt[4] };
+    };
+
+    /** Draw one frame of the name into g (depth-tested word only). */
+    AsciiCore.renderName = function (g, pts, t, cam, reduced, size) {
+        size = size || { cx: g.cols / 2, cy: g.rows / 2 };
+        g.clear();
+        const frame = AsciiCore.nameFrame(t, cam);
+        for (const pt of pts) {
+            const s = AsciiCore.projectNamePoint(pt, t, cam, size, frame);
+            if (!s) continue;
+            const b = Math.min(7, Math.floor(s.lit * 7.99));
+            g.setZ(s.x, s.y, s.z, SH[Math.min(3, Math.floor(s.lit * 4))], s.face ? '01234567'[b] : '89abcdef'[b]);
+        }
+    };
+
+    /** The name canvas must be rebuilt for a new width or pixel ratio (browser zoom changes the ratio). */
+    AsciiCore.needsRebuild = function (prev, width, dpr) {
+        return !prev || prev.width !== width || prev.dpr !== dpr;
+    };
+
+    /** Frame limiter for animation loops: due once 1/fps has passed, allowing ~2ms of timer slack. */
+    AsciiCore.frameDue = function (now, last, fps) {
+        return now - last >= 1000 / fps - 2;
+    };
+
+    /**
+     * A frame title stays in the top border only if the 2ch hover prompt ("$ ") will still fit.
+     * m = { scrollWidth, clientWidth } of the head and fillWidth of its dash filler (min 2ch), which
+     * stretches into any spare room: the prompt fits if the filler can give up 2ch and keep its 2ch.
+     */
+    AsciiCore.headFits = function (m, chPx) {
+        return m.scrollWidth <= m.clientWidth + 1 && m.fillWidth >= 4 * chPx - 1;
+    };
+
+    AsciiCore.NAME_FACE = gradient(['#260306', '#8B0A14', '#C0172A', '#F0686E'], 8);
+    AsciiCore.NAME_SIDE = gradient(['#1a1a1a', '#666666', '#999999', '#d9d9d9'], 8);
+
+    /* ── box frames (styles after ascii.rest/box-frames) ──────────── */
+    AsciiCore.FRAME_STYLES = {
+        single:  { tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│' },
+        heavy:   { tl: '┏', tr: '┓', bl: '┗', br: '┛', h: '━', v: '┃' },
+        double:  { tl: '╔', tr: '╗', bl: '╚', br: '╝', h: '═', v: '║' },
+        rounded: { tl: '╭', tr: '╮', bl: '╰', br: '╯', h: '─', v: '│' },
+        ascii:   { tl: '+', tr: '+', bl: '+', br: '+', h: '-', v: '|' },
+    };
+
+    /**
+     * CSS custom properties holding each style's glyphs: .fr-i-<style> sets the idle set (--tl-i ...),
+     * .fr-h-<style> the hover set (--tl-h ...). Edges are long repeated strings that get clipped:
+     * hLen glyphs for horizontal strips, vLen lines (one glyph per line) for vertical strips.
+     */
+    AsciiCore.frameCss = function (hLen, vLen) {
+        let css = '';
+        for (const name in AsciiCore.FRAME_STYLES) {
+            const s = AsciiCore.FRAME_STYLES[name];
+            for (const mode of ['i', 'h']) {
+                css += '.fr-' + mode + '-' + name + '{' +
+                    ['tl', 'tr', 'bl', 'br'].map((k) => '--' + k + '-' + mode + ':"' + s[k] + '";').join('') +
+                    '--h-' + mode + ':"' + s.h.repeat(hLen) + '";' +
+                    '--v-' + mode + ':"' + (s.v + '\\A ').repeat(vLen) + '";' +
+                    '}\n';
+            }
+        }
+        return css;
+    };
+    /* ── spider-web background ────────────────────────────────────── */
+    /** Deterministic PRNG (mulberry32, from kit.js). */
+    function rng(seed) {
+        let a = seed >>> 0;
+        return () => {
+            a = (a + 0x6d2b79f5) >>> 0;
+            let t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+    AsciiCore.rng = rng;
+
+    /**
+     * An orb web for a w×h screen, after the @asciiwallpapers video: the hub at the top centre,
+     * a couple of dozen long spokes fanning down past the screen edges, and a handful of widely
+     * spaced capture rings whose spans bow toward the hub between spokes. Knots where they meet.
+     * Threads are short segments {x1, y1, x2, y2, b} with brightness b in 0..1 (uneven, like the video).
+     * Also: spans [{p, q, mid}] (one per ring span) and a few faint straight guide lines (grid).
+     */
+    AsciiCore.generateWeb = function (w, h, seed) {
+        const rand = rng(seed);
+        const base = Math.max(w, h);
+        const hub = { x: w * 0.5, y: -h * 0.03 };
+        const far = Math.max(...[[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => Math.hypot(x - hub.x, y - hub.y)));
+        const n = w >= 760 ? 28 : 22;
+        const step = (Math.PI * 2) / n;
+        const spokes = [];
+        for (let j = 0; j < n; j++) {
+            spokes.push({ angle: j * step + (rand() - 0.5) * step * 0.5, len: far * 1.05 + 20, b: rand() < 0.45 ? 0.75 + rand() * 0.25 : 0.3 + rand() * 0.3 });
+        }
+        // rings: few, far apart, the gaps widening outward
+        const rings = [];
+        let r = base * 0.07, gap = base * 0.12;
+        while (r < far * 1.05) { rings.push(r); r += gap; gap *= 1.18; }
+
+        const point = (a, rad) => ({ x: hub.x + Math.cos(a) * rad, y: hub.y + Math.sin(a) * rad });
+        const segments = [], knots = [], spans = [];
+        const seg = (p, q, b) => segments.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, b: Math.max(0, Math.min(1, b)) });
+        const rad = spokes.map(() => rings.map((rr, i) => rr * (1 + (rand() - 0.5) * 0.12)));
+
+        // spokes, broken into pieces at each ring
+        spokes.forEach((s, j) => {
+            let prev = point(s.angle, rings[0] * 0.3);
+            for (let i = 0; i < rings.length; i++) {
+                const q = point(s.angle, rad[j][i]);
+                seg(prev, q, s.b * (0.8 + rand() * 0.4));
+                knots.push(q);
+                prev = q;
+            }
+            seg(prev, point(s.angle, s.len), s.b);
+        });
+
+        // rings: spoke to spoke, each span a shallow curve bowing toward the hub, in short pieces
+        const PIECES = 6;
+        for (let i = 0; i < rings.length; i++) {
+            const bRing = 0.45 + rand() * 0.45;
+            for (let j = 0; j < n; j++) {
+                const k = (j + 1) % n;
+                const a0 = spokes[j].angle, a1 = spokes[k].angle + (k === 0 ? Math.PI * 2 : 0);
+                const p = point(a0, rad[j][i]), q = point(a1, rad[k][i]);
+                const chord = Math.hypot(q.x - p.x, q.y - p.y);
+                const cm = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+                const toHub = Math.hypot(hub.x - cm.x, hub.y - cm.y) || 1;
+                const sag = chord * (0.1 + rand() * 0.08);
+                // quadratic curve p → c → q, with c pulled toward the hub
+                const c = { x: cm.x + (hub.x - cm.x) / toHub * sag * 2, y: cm.y + (hub.y - cm.y) / toHub * sag * 2 };
+                const at = (t) => ({
+                    x: (1 - t) * (1 - t) * p.x + 2 * (1 - t) * t * c.x + t * t * q.x,
+                    y: (1 - t) * (1 - t) * p.y + 2 * (1 - t) * t * c.y + t * t * q.y,
+                });
+                spans.push({ p, q, mid: at(0.5) });
+                let prev = p;
+                for (let m = 1; m <= PIECES; m++) {
+                    const pt = at(m / PIECES);
+                    seg(prev, pt, bRing * (0.6 + rand() * 0.6));
+                    prev = pt;
+                }
+            }
+        }
+
+        // a few faint straight guide lines across the screen (seen faintly in the video)
+        const grid = [];
+        for (let x = w * (0.12 + rand() * 0.08); x < w; x += w * (0.16 + rand() * 0.1)) grid.push({ x1: x, y1: 0, x2: x, y2: h });
+        for (let y = h * (0.08 + rand() * 0.05); y < h; y += h * (0.4 + rand() * 0.15)) grid.push({ x1: 0, y1: y, x2: w, y2: y });
+        return { hub, spokes, rings, segments, knots, spans, grid };
+    };
+
+    /**
+     * The point on a web thread nearest to p, within maxDist; null if none. accept(q), when given,
+     * rules out unsuitable spots (a foot looks a little along each nearby thread for an acceptable one).
+     */
+    AsciiCore.nearestOnWeb = function (p, web, maxDist, accept) {
+        let best = null, bd = maxDist;
+        for (const s of web.segments) {
+            if (Math.min(s.x1, s.x2) > p.x + maxDist || Math.max(s.x1, s.x2) < p.x - maxDist ||
+                Math.min(s.y1, s.y2) > p.y + maxDist || Math.max(s.y1, s.y2) < p.y - maxDist) continue;
+            const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len2 = dx * dx + dy * dy;
+            const t0 = len2 > 0 ? Math.max(0, Math.min(1, ((p.x - s.x1) * dx + (p.y - s.y1) * dy) / len2)) : 0;
+            const len = Math.sqrt(len2) || 1;
+            // with accept: also try spots every 5px along the thread, out to maxDist either side
+            const tries = [0];
+            if (accept) for (let o = 5; o <= maxDist * 1.5; o += 5) tries.push(o, -o);
+            for (const o of tries) {
+                const t = Math.max(0, Math.min(1, t0 + o / len));
+                const q = { x: s.x1 + dx * t, y: s.y1 + dy * t };
+                const d = Math.hypot(q.x - p.x, q.y - p.y);
+                if (d <= bd && (!accept || accept(q))) { bd = d; best = q; }
+            }
+        }
+        return best;
+    };
+
+    /** Web opacity at a screen point: faint behind the content column, rising smoothly to the edges. */
+    AsciiCore.webAlphaAt = function (x, y, column) {
+        const IN = 0.10, OUT = 0.55;
+        let d, ramp;
+        if (x < column.left) { d = column.left - x; ramp = column.left; }
+        else if (x > column.right) { d = x - column.right; ramp = column.width - column.right; }
+        else return IN;
+        const t = ramp > 0 ? Math.min(1, d / ramp) : 1;
+        return IN + (OUT - IN) * t * t * (3 - 2 * t);
+    };
+    /* ── glyph spider ─────────────────────────────────────────────── */
+    /** Two-bone IK: the knee for a leg from hip to foot (segment lengths l1, l2), bent to one side. */
+    AsciiCore.solveLeg = function (hip, foot, l1, l2, bendSign) {
+        const dx = foot.x - hip.x, dy = foot.y - hip.y;
+        const d = Math.hypot(dx, dy);
+        const ux = d > 1e-9 ? dx / d : 1, uy = d > 1e-9 ? dy / d : 0;
+        if (d >= l1 + l2 || d <= Math.abs(l1 - l2)) {
+            // out of reach (or folded flat): straighten along the hip→foot line
+            return { x: hip.x + ux * l1, y: hip.y + uy * l1 };
+        }
+        const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);   // along the line
+        const h = Math.sqrt(Math.max(0, l1 * l1 - a * a)); // off the line
+        return { x: hip.x + ux * a - uy * h * bendSign, y: hip.y + uy * a + ux * h * bendSign };
+    };
+
+    /*
+     * The spider from the video: big, with long legs (femur l1, tibia l2) fanned evenly around the
+     * body, feet resting on the threads. Body frame: heading = +x; legs 0-3 on the left, front to back,
+     * 4-7 on the right. Alternating tetrapod gait, slow eased steps, feet kept inside their own sector
+     * so neighbouring legs never cross, and never stretched past their length.
+     */
+    AsciiCore.SPIDER = { l1: 50, l2: 66, speed: 100 };
+    const FOOT_ANG = [34, 72, 110, 148].map(d => d * Math.PI / 180);   // foot directions from the heading
+    const HIP_ANG = [40, 75, 108, 140].map(d => d * Math.PI / 180);
+    const SECTOR = 26 * Math.PI / 180;                                  // a foot stays within ±26° of its direction…
+    const GAP = 7 * Math.PI / 180;                                      // …and at least 7° from its neighbours' feet
+    const MIN_A = 12 * Math.PI / 180, MAX_A = 166 * Math.PI / 180;      // never across the front or back midline
+    const MAX_STRIDE = 0.6;                                             // one step covers at most 0.6 × leg length
+    AsciiCore.GROUP_A = new Set([0, 2, 5, 7]);
+    const rotH = (a, x, y) => ({ x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) });
+    const legLen = (scale) => (AsciiCore.SPIDER.l1 + AsciiCore.SPIDER.l2) * scale;
+
+    /** Leg i's hip, resting foot spot (a little ahead of the motion), and its direction from the body. */
+    AsciiCore.spiderLegGeom = function (s, i, scale) {
+        const side = i < 4 ? -1 : 1, k = i % 4, L = legLen(scale);
+        const dir = s.heading + side * FOOT_ANG[k];
+        const ho = rotH(s.heading + side * HIP_ANG[k], 9 * scale, 0);
+        const hip = { x: s.x + ho.x, y: s.y + ho.y };
+        const reach = (k === 0 || k === 3 ? 0.74 : 0.66) * L;
+        const fo = rotH(dir, reach, 0);
+        const sp = Math.hypot(s.vx, s.vy), lead = Math.min(sp * 0.15, 0.16 * L);
+        const lx = sp > 1e-6 ? s.vx / sp * lead : 0, ly = sp > 1e-6 ? s.vy / sp * lead : 0;
+        return { hip, ideal: { x: s.x + fo.x + lx, y: s.y + fo.y + ly }, dir };
+    };
+
+    // Where a foot (or spot) sits around the body: 0 = straight ahead, π = straight back, on its own side.
+    function sideAngle(s, i, q) {
+        const a = Math.atan2(q.y - s.y, q.x - s.x) - s.heading;
+        const w = Math.atan2(Math.sin(a), Math.cos(a));
+        const v = i < 4 ? -w : w;
+        return v < -Math.PI / 2 ? v + Math.PI * 2 : v;      // just past straight back is still "back", not "front"
+    }
+    // where leg j's foot is, or is going
+    const footOf = (l) => (l.p >= 0 && l.to ? l.to : l);
+
+    // Is foot spot q acceptable for leg i: within reach, near its own direction, clear of its neighbours?
+    // (loose: any direction between the neighbours will do, for when no thread runs near the usual spot)
+    function footOk(s, i, scale, q, legs, loose, from) {
+        const g = AsciiCore.spiderLegGeom(s, i, scale), L = legLen(scale);
+        const r = Math.hypot(q.x - g.hip.x, q.y - g.hip.y);
+        if (r < 0.36 * L || r > 0.86 * L) return false;
+        if (from && Math.hypot(q.x - from.x, q.y - from.y) > MAX_STRIDE * L) return false;
+        const a = sideAngle(s, i, q), k = i % 4, home = FOOT_ANG[k];
+        if (Math.abs(a - home) > SECTOR * (loose ? 1.3 : 0.85) || a < MIN_A || a > MAX_A) return false;
+        if (legs) {
+            if (k > 0 && a < sideAngle(s, i - 1, footOf(legs[i - 1])) + GAP) return false;
+            if (k < 3 && a > sideAngle(s, i + 1, footOf(legs[i + 1])) - GAP) return false;
+        }
+        return true;
+    }
+
+    function landing(s, i, scale, snap, legs, from) {
+        const g = AsciiCore.spiderLegGeom(s, i, scale), L = legLen(scale);
+        const q = snap ? (snap(g.ideal, (c) => footOk(s, i, scale, c, legs, false, from)) ||
+                          snap(g.ideal, (c) => footOk(s, i, scale, c, legs, true, from))) : null;
+        if (q) return { x: q.x, y: q.y };
+        // no thread to stand on nearby: the resting spot, kept clear of the neighbours and within a stride
+        const k = i % 4;
+        let a = FOOT_ANG[k];
+        if (legs) {
+            if (k > 0) a = Math.max(a, sideAngle(s, i - 1, footOf(legs[i - 1])) + GAP);
+            if (k < 3) a = Math.min(a, sideAngle(s, i + 1, footOf(legs[i + 1])) - GAP);
+        }
+        a = Math.max(MIN_A, Math.min(MAX_A, a));
+        const R = Math.hypot(g.ideal.x - s.x, g.ideal.y - s.y);
+        const at = (ang, rad) => { const o = rotH(s.heading + (i < 4 ? -ang : ang), rad, 0); return { x: s.x + o.x, y: s.y + o.y }; };
+        let p = at(a, R);
+        if (from && Math.hypot(p.x - from.x, p.y - from.y) > MAX_STRIDE * L) {
+            // too far for one step: go part of the way, around the body (never across it)
+            const fa = Math.max(MIN_A, Math.min(MAX_A, sideAngle(s, i, from)));
+            const fr = Math.max(0.45 * L, Math.min(R, Math.hypot(from.x - s.x, from.y - s.y)));
+            let lo = 0, hi = 1;
+            for (let n = 0; n < 12; n++) {
+                const t = (lo + hi) / 2, q = at(fa + (a - fa) * t, fr + (R - fr) * t);
+                if (Math.hypot(q.x - from.x, q.y - from.y) > MAX_STRIDE * L) hi = t; else lo = t;
+            }
+            p = at(fa + (a - fa) * lo, fr + (R - fr) * lo);
+        }
+        return p;
+    }
+
+    AsciiCore.initLegs = function (s, scale, snap) {
+        const legs = [];
+        for (const i of [0, 4, 1, 5, 2, 6, 3, 7]) legs[i] = null;
+        const out = Array.from({ length: 8 }, (_, i) => {
+            const g = AsciiCore.spiderLegGeom(s, i, scale);
+            return { x: g.ideal.x, y: g.ideal.y, from: null, to: null, p: -1, grp: AsciiCore.GROUP_A.has(i) ? 0 : 1 };
+        });
+        out.forEach((l, i) => { const p = landing(s, i, scale, snap, out); l.x = p.x; l.y = p.y; });
+        return out;
+    };
+
+    /** Foot position part-way (p 0..1) through a step: eased, and lifted (seen from above, pulled in toward the hip). */
+    AsciiCore.swingFoot = function (from, to, p, hip, lift) {
+        const e = p * p * (3 - 2 * p);
+        const x = from.x + (to.x - from.x) * e, y = from.y + (to.y - from.y) * e;
+        const dx = x - hip.x, dy = y - hip.y, d = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(lift * Math.sin(Math.PI * p), d * 0.3);
+        return { x: x - (dx / d) * pull, y: y - (dy / d) * pull };
+    };
+
+    /** Advance the gait one frame (mutates legs). o = { scale, snap(p, accept) → spot on a thread or null }. */
+    AsciiCore.updateGait = function (legs, s, dt, o) {
+        const scale = o.scale || 1, L = legLen(scale);
+        const STEP_TIME = 0.24, LIFT = 0.07 * L;
+        const geo = legs.map((_, i) => AsciiCore.spiderLegGeom(s, i, scale));
+        // how badly each planted foot wants to move (>1: it should step; >1.6: it must, now)
+        const need = legs.map((l, i) => {
+            if (l.p >= 0) return 0;
+            const r = Math.hypot(l.x - geo[i].hip.x, l.y - geo[i].hip.y);
+            const k = i % 4, a = sideAngle(s, i, l);
+            const dev = Math.abs(a - FOOT_ANG[k]);
+            // closeness to a neighbour's foot (crossing is what this prevents)
+            let tight = Infinity;
+            if (k > 0) tight = Math.min(tight, a - sideAngle(s, i - 1, footOf(legs[i - 1])));
+            if (k < 3) tight = Math.min(tight, sideAngle(s, i + 1, footOf(legs[i + 1])) - a);
+            const off = Math.hypot(l.x - geo[i].ideal.x, l.y - geo[i].ideal.y);
+            const moving = Math.hypot(s.vx, s.vy) > 4;
+            const edge = a < MIN_A - 0.08 || a > MAX_A + 0.08 || r > 0.93 * L ? 1.7 : 0;   // must step now
+            // (thresholds sit just outside what landing() may choose, so a settled spider stays settled)
+            return Math.max(dev / (SECTOR * 1.35), r / (0.88 * L), r < 0.33 * L ? 1.7 : 0, tight < GAP * 0.5 ? 1.7 : 0, edge,
+                off / ((moving ? 0.3 : 0.62) * L));
+        });
+        // aim each step at where the body will be when the foot comes down
+        const ahead = { x: s.x + s.vx * STEP_TIME, y: s.y + s.vy * STEP_TIME, vx: s.vx, vy: s.vy, heading: s.heading + (s.omega || 0) * STEP_TIME };
+        const lift = (l, i) => {
+            l.from = { x: l.x, y: l.y }; l.to = landing(ahead, i, scale, o.snap, legs, l.from); l.p = 0;
+        };
+        const air = [0, 1].map(g => legs.some(l => l.grp === g && l.p >= 0));
+        if (!air[0] && !air[1]) {
+            let best = -1, bestNeed = 1;
+            for (const g of [0, 1]) {
+                const m = Math.max(...legs.map((l, i) => (l.grp === g ? need[i] : 0)));
+                if (m > bestNeed) { bestNeed = m; best = g; }
+            }
+            if (best >= 0) legs.forEach((l, i) => { if (l.grp === best && need[i] > 0.35) lift(l, i); });
+        }
+        // a foot about to cross its neighbour or run out of reach steps now, whatever the other group does
+        legs.forEach((l, i) => { if (l.p < 0 && need[i] > 1.6) lift(l, i); });
+
+        legs.forEach((l, i) => {
+            if (l.p < 0) return;
+            l.p = Math.min(1, l.p + dt / STEP_TIME);
+            const hip = geo[i].hip;
+            let f = AsciiCore.swingFoot(l.from, l.to, l.p, hip, LIFT);
+            const r = Math.hypot(f.x - hip.x, f.y - hip.y), cap = 0.97 * L;
+            if (r > cap) f = { x: hip.x + (f.x - hip.x) * cap / r, y: hip.y + (f.y - hip.y) * cap / r };
+            l.x = f.x; l.y = f.y;
+            if (l.p >= 1) l.p = -1;
+        });
+    };
+
+    /**
+     * Move the spider one step: steer toward the target (or the wander target when there is none),
+     * easing in, never faster than maxSpeed, settling stopDist short of it.
+     */
+    AsciiCore.stepSpider = function (s, target, dt, opts) {
+        const goal = target || opts.wanderTarget;
+        let wantX = 0, wantY = 0;
+        if (goal) {
+            const dx = goal.x - s.x, dy = goal.y - s.y, d = Math.hypot(dx, dy);
+            const stop = target ? opts.stopDist : 4;
+            if (d > 1e-6) {
+                const speed = Math.min(opts.maxSpeed, Math.max(0, d - stop) * 1.6);   // eases in, no overshoot
+                wantX = (dx / d) * speed; wantY = (dy / d) * speed;
+            }
+        }
+        const k = Math.min(1, dt * 5);
+        let vx = s.vx + (wantX - s.vx) * k, vy = s.vy + (wantY - s.vy) * k;
+        const sp = Math.hypot(vx, vy);
+        if (sp > opts.maxSpeed) { vx *= opts.maxSpeed / sp; vy *= opts.maxSpeed / sp; }
+        let heading = s.heading;
+        if (sp > 8) {
+            const want = Math.atan2(vy, vx);
+            let diff = want - heading;
+            diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+            const maxTurn = 1.4 * dt;                                   // ≤ 1.4 rad/s: turns, never spins
+            heading += Math.max(-maxTurn, Math.min(maxTurn, diff * Math.min(1, dt * 8)));
+        }
+        return { x: s.x + vx * dt, y: s.y + vy * dt, vx, vy, heading, omega: dt > 0 ? (heading - s.heading) / dt : 0 };
+    };
+
+    /** Spider opacity: 0.25 over bare text, full strength 48px or more from it, smooth in between. */
+    AsciiCore.ghostAt = function (x, y, rects) {
+        const FAR = 48, LOW = 0.25;
+        let near = Infinity;
+        for (const r of rects) {
+            const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
+            near = Math.min(near, Math.hypot(dx, dy));
+        }
+        if (near >= FAR) return 1;
+        const t = near / FAR;
+        return LOW + (1 - LOW) * t * t * (3 - 2 * t);
+    };
+})();
+</script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const C = window.AsciiCore;
+
         // Open external links in a new tab
-        const links = document.querySelectorAll('a');
-        links.forEach(link => {
+        document.querySelectorAll('a').forEach(link => {
             if (!link.getAttribute('href').startsWith('#')) {
                 link.setAttribute('target', '_blank');
                 link.setAttribute('rel', 'noopener noreferrer');
             }
         });
 
-        // Size the typing animation to the name's length
-        const typed = document.querySelector('.typed');
-        typed.style.setProperty('--n', typed.textContent.length);
-
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Background node network.
-        //   hover: nearby nodes light up, lean toward the cursor and link to it
-        //   click empty space: drop a new node + send a ping that hops through the network
-        //   hold empty space: gravity well that pulls nodes into orbit; release to fling them
+        // ASCII box frames. Glyph sets live in generated CSS custom properties (see AsciiCore.frameCss).
+        const frameStyle = document.createElement('style');
+        frameStyle.textContent = C.frameCss(400, 240);
+        document.head.appendChild(frameStyle);
+
+        // Wrap el's content in a frame grid: corners, edges, optional title/label in the top border.
+        function frameElement(el, idle, hover, opts) {
+            opts = opts || {};
+            el.classList.add('framed', 'fr-i-' + idle, 'fr-h-' + hover);
+            const piece = (cls) => {
+                const s = document.createElement('span');
+                s.className = 'fr-p ' + cls;
+                s.setAttribute('aria-hidden', 'true');
+                return s;
+            };
+            const body = document.createElement('div');
+            body.className = 'fr-body';
+            while (el.firstChild) body.appendChild(el.firstChild);
+            const title = opts.title && body.querySelector(opts.title);
+            const label = opts.label && body.querySelector(opts.label);
+            let head = null;
+            if (title) {
+                head = document.createElement('div');
+                head.className = 'fr-head';
+                head.append(piece('fr-dash fr-lead'), title, piece('fr-dash fr-fill'));
+                if (label) head.append(label, piece('fr-dash fr-tail'));
+                el.classList.add('fr-has-head');
+            }
+            el.append(piece('fr-tl'), piece('fr-top'), piece('fr-tr'), piece('fr-l'));
+            if (head) el.append(head);
+            el.append(body, piece('fr-r'), piece('fr-bl'), piece('fr-bottom'), piece('fr-br'));
+            return el;
+        }
+
+        frameElement(document.querySelector('nav'), 'single', 'single');
+        document.querySelectorAll('.experience-card').forEach(el => {
+            frameElement(el, 'rounded', 'heavy', { title: '.exp-role', label: '.exp-date' }).classList.add('fr-fx');
+            // timeline marker on the rail (decorative)
+            const node = document.createElement('span');
+            node.className = 'exp-node';
+            node.setAttribute('aria-hidden', 'true');
+            node.textContent = '*';
+            el.appendChild(node);
+        });
+        document.querySelectorAll('.project-card').forEach(el =>
+            frameElement(el, 'single', 'heavy', { title: '.project-title', label: '.project-tag' }).classList.add('fr-fx'));
+        document.querySelectorAll('.contact-item').forEach(el =>
+            frameElement(el, 'ascii', 'double').classList.add('fr-fx'));
+
+        // Titles sit in the top border only when they fit; otherwise they drop inside the card.
+        const headed = Array.from(document.querySelectorAll('.fr-has-head'));
+        function fitHeads() {
+            headed.forEach(el => el.classList.remove('fr-stack'));
+            const over = headed.filter(el => {
+                const head = el.querySelector('.fr-head'), fill = head.querySelector('.fr-fill');
+                const ch = parseFloat(getComputedStyle(head).fontSize) * 0.6;   // JetBrains Mono advance
+                const fillWidth = fill ? fill.getBoundingClientRect().width : Infinity;
+                return !C.headFits({ scrollWidth: head.scrollWidth, clientWidth: head.clientWidth, fillWidth }, ch);
+            });
+            over.forEach(el => el.classList.add('fr-stack'));
+        }
+        fitHeads();
+        let fitWidth = window.innerWidth;
+        window.addEventListener('resize', () => {
+            if (window.innerWidth !== fitWidth) { fitWidth = window.innerWidth; fitHeads(); }
+        });
+        if (document.fonts) document.fonts.ready.then(fitHeads);
+
+        // Spinning extruded ASCII name (see AsciiCore). One line on wide screens, two stacked below 640px.
         (function () {
-            const canvas = document.querySelector('.bg-net');
+            const C = window.AsciiCore;
+            const canvas = document.querySelector('.ascii-name');
             const ctx = canvas.getContext('2d');
-            const LINK = 130;      // max distance for node-to-node lines
-            const REACH = 180;     // hover influence radius
-            const WELL = 320;      // gravity well radius
-            const MAX_SPEED = 7;
-            const EXTRA = 40;      // how many clicked-in nodes can exist at once
-            // Clicks on these keep their normal behaviour (links, cards, text selection)
-            const NOT_BACKGROUND = 'a, button, nav, p, li, h1, h2, h3, .label, .skill-tag, .project-tag, .exp-date, .exp-location, .experience-card, .project-card, .contact-item, .header-meta';
+            const COLORS = {};
+            C.NAME_FACE.forEach((c, i) => { COLORS['01234567'[i]] = c; });
+            C.NAME_SIDE.forEach((c, i) => { COLORS['89abcdef'[i]] = c; });
+            const FONT = '"JetBrains Mono", ui-monospace, monospace';
+            let layout = null, grid = null, pts = null, cam = null, size = null;
+            let cellW = 0, cellH = 0, visible = true, running = false, last = 0;
+            const start = performance.now();
 
-            let w, h, nodes = [];
-            let cursor = null;
-            let hold = null;       // { x, y, x0, y0, start, moved }
-            const rings = [];      // expanding click rings
-
-            function makeNode(x, y, spawned) {
-                const vx = (Math.random() - 0.5) * 0.25;
-                const vy = (Math.random() - 0.5) * 0.25;
-                return { x, y, vx, vy, bvx: vx, bvy: vy, flash: -1, spawned, born: performance.now() };
-            }
-
-            function setup() {
+            function build() {
+                const width = canvas.parentElement.clientWidth;
+                const word = width < 640 ? 'DERIN\nOZTURK' : 'DERIN OZTURK';
+                if (!layout || layout.word !== word) {
+                    const mask = C.textMask(word);
+                    cam = C.nameCamera(mask.w);
+                    size = C.nameGridSize(mask, cam);
+                    pts = C.voxelPoints(mask);
+                    grid = new C.Grid(size.cols, size.rows);
+                }
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                w = window.innerWidth;
-                h = window.innerHeight;
-                canvas.width = w * dpr;
-                canvas.height = h * dpr;
+                layout = { word, width, dpr };
+                cellW = width / size.cols;
+                cellH = cellW / (0.5 * 1.15);
+                canvas.style.height = Math.round(size.rows * cellH) + 'px';
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(size.rows * cellH * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                const count = Math.min(70, Math.round(w * h / 24000));
-                nodes = Array.from({ length: count }, () => makeNode(Math.random() * w, Math.random() * h, false));
+                ctx.font = (cellW / 0.6).toFixed(2) + 'px ' + FONT;
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = 'center';
             }
 
-            // Breadth-first "ping": each hop away from the clicked node flashes a little later
-            function ping(x, y, now) {
-                let start = null, best = Infinity;
-                nodes.forEach(n => {
-                    const d = Math.hypot(n.x - x, n.y - y);
-                    if (d < best) { best = d; start = n; }
-                });
-                if (!start) return;
-                const hops = new Map([[start, 0]]);
-                const queue = [start];
-                while (queue.length) {
-                    const a = queue.shift();
-                    const hop = hops.get(a);
-                    nodes.forEach(b => {
-                        if (!hops.has(b) && Math.hypot(a.x - b.x, a.y - b.y) < LINK) {
-                            hops.set(b, hop + 1);
-                            queue.push(b);
+            function draw(t) {
+                C.renderName(grid, pts, t, cam, reduceMotion, size);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                // one fillStyle per colour key: group cells first
+                const groups = {};
+                for (let i = 0; i < grid.ch.length; i++) {
+                    const ch = grid.ch[i];
+                    if (ch === ' ') continue;
+                    (groups[grid.co[i]] || (groups[grid.co[i]] = [])).push(i);
+                }
+                for (const key in groups) {
+                    ctx.fillStyle = COLORS[key] || '#999999';
+                    for (const i of groups[key]) {
+                        const x = i % grid.cols, y = (i / grid.cols) | 0;
+                        ctx.fillText(grid.ch[i], (x + 0.5) * cellW, (y + 0.5) * cellH);
+                    }
+                }
+            }
+
+            function frame(now) {
+                if (!visible || reduceMotion) { running = false; return; }
+                if (C.frameDue(now, last, 30)) {
+                    last = now;
+                    draw((now - start) / 1000);
+                }
+                requestAnimationFrame(frame);
+            }
+
+            function run() {
+                if (reduceMotion) { draw(1.2); return; }
+                if (!running && visible) { running = true; requestAnimationFrame(frame); }
+            }
+
+            build();    // reserve the canvas's final height now, so nothing jumps when the font arrives
+            const ready = document.fonts ? document.fonts.load('16px ' + FONT, '░▒▓█') : Promise.resolve();
+            ready.catch(() => {}).then(() => {
+                build();    // font metrics are known now
+                draw(reduceMotion ? 1.2 : 0);
+                run();
+                const rebuild = () => {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    if (!C.needsRebuild(layout, canvas.parentElement.clientWidth, dpr)) return;
+                    build();
+                    draw(reduceMotion ? 1.2 : (performance.now() - start) / 1000);
+                };
+                new ResizeObserver(rebuild).observe(canvas.parentElement);
+                window.addEventListener('resize', rebuild);   // browser zoom changes the pixel ratio only
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver((entries) => {
+                        visible = entries[0].isIntersecting;
+                        run();
+                    }).observe(canvas);
+                }
+            });
+        })();
+
+        // Spider-web background (after the @asciiwallpapers wallpaper): an orb web drawn as many short
+        // threads bucketed by brightness, the page's own source code faintly behind it, and a glyph
+        // spider that follows the cursor. The web fades out behind the content column so text stays readable.
+        (function () {
+            const canvas = document.querySelector('.bg-web');
+            const ctx = canvas.getContext('2d');
+            const NSB = 8;                      // brightness buckets
+            const SOURCE = (document.currentScript || document.scripts[document.scripts.length - 1]).textContent;
+            const CODE_FONT = '11px "JetBrains Mono", ui-monospace, monospace';
+            let W = 0, H = 0, dpr = 1, web = null, buckets = null, still = null, column = null;
+            let spider = null;                  // { x, y, draw(ctx, t, dt) } – set up by the spider code below
+            let last = 0, t0 = performance.now(), running = false;
+            const debug = window.__web = { frames: 0 };
+
+            function contentColumn() {
+                const c = document.querySelector('.container');
+                const r = c.getBoundingClientRect();
+                const pad = parseFloat(getComputedStyle(c).paddingLeft) || 0;
+                return { left: r.left + pad, right: r.right - pad, width: W };
+            }
+
+            // The page's own drawing code, behind the web as in the video: large, lightly coloured,
+            // and (like the web) only really visible in the margins, never behind the text.
+            function drawCodeLayer() {
+                const layer = document.createElement('canvas');
+                layer.width = W * dpr; layer.height = H * dpr;
+                const c = layer.getContext('2d');
+                c.scale(dpr, dpr);
+                const size = W >= 900 ? 17 : 12, lineH = Math.round(size * 1.5);
+                c.font = size + 'px "JetBrains Mono", ui-monospace, monospace';
+                c.textBaseline = 'top';
+                const src = SOURCE.split('\n').map(l => l.replace(/\s+$/, ''));
+                let from = src.findIndex(l => l.includes('for (let b = 1; b <= NSB'));
+                const lines = src.slice(Math.max(0, from - 8)).filter(l => l.trim()).map(l => l.slice(0, 64));
+                const cw = c.measureText('m').width;
+                const TOKEN = /\b(const|let|for|if|else|return|function|new|of|continue)\b|'[^']*'/g;
+                const colW = cw * 66 + size * 2;
+                let k = 0;
+                for (let x = W * 0.04; x < W; x += colW) {
+                    for (let y = size; y < H; y += lineH) {
+                        const line = lines[k++ % lines.length];
+                        c.fillStyle = 'rgba(140, 160, 186, 0.6)';
+                        c.fillText(line.replace(TOKEN, m => ' '.repeat(m.length)), x, y);
+                        for (const m of line.matchAll(TOKEN)) {
+                            c.fillStyle = m[0][0] === "'" ? 'rgba(232, 128, 138, 0.6)' : 'rgba(214, 40, 57, 0.7)';
+                            c.fillText(m[0], x + m.index * cw, y);
                         }
+                    }
+                }
+                c.globalCompositeOperation = 'destination-in';
+                const g = c.createLinearGradient(0, 0, W, 0);
+                for (let i = 0; i <= 48; i++) {
+                    const a = C.webAlphaAt((i / 48) * W, 0, column) / 0.55;
+                    g.addColorStop(i / 48, 'rgba(0,0,0,' + (a * a).toFixed(3) + ')');
+                }
+                c.fillStyle = g;
+                c.fillRect(0, 0, W, H);
+                return layer;
+            }
+
+            // The web holds still (as in the video), so it is drawn once into a bitmap and reused.
+            function drawStill() {
+                still = document.createElement('canvas');
+                still.width = W * dpr; still.height = H * dpr;
+                const c = still.getContext('2d');
+                c.setTransform(dpr, 0, 0, dpr, 0, 0);
+                // faint straight guide lines
+                c.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+                c.lineWidth = 1;
+                c.beginPath();
+                for (const g of web.grid) { c.moveTo(g.x1, g.y1); c.lineTo(g.x2, g.y2); }
+                c.stroke();
+                // threads, by brightness
+                c.lineWidth = 1.6;
+                for (let b = 1; b <= NSB; b++) {
+                    const list = buckets[b];
+                    if (!list.length) continue;
+                    c.beginPath();
+                    for (let i = 0; i < list.length; i++) {
+                        const s = web.segments[list[i]];
+                        c.moveTo(s.x1, s.y1);
+                        c.lineTo(s.x2, s.y2);
+                    }
+                    c.strokeStyle = 'rgba(236, 230, 214,' + (b / NSB).toFixed(3) + ')';
+                    c.stroke();
+                }
+                // tiny beads along the threads
+                c.fillStyle = 'rgba(240, 234, 220, 0.75)';
+                for (const s of web.segments) {
+                    const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+                    for (let d = 9; d < len - 4; d += 17) {
+                        const t = d / len;
+                        c.fillRect(s.x1 + (s.x2 - s.x1) * t - 0.7, s.y1 + (s.y2 - s.y1) * t - 0.7, 1.4, 1.4);
+                    }
+                }
+                // knots: small bright stars
+                c.font = '700 16px "JetBrains Mono", ui-monospace, monospace';
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillStyle = '#f6f1e6';
+                for (const k of web.knots) c.fillText('*', k.x, k.y + 3);
+                // readability: keep only a little of it behind the content column
+                c.setTransform(1, 0, 0, 1, 0, 0);
+                c.globalCompositeOperation = 'destination-in';
+                const m = c.createLinearGradient(0, 0, W * dpr, 0);
+                for (let i = 0; i <= 48; i++) m.addColorStop(i / 48, 'rgba(0,0,0,' + C.webAlphaAt((i / 48) * W, 0, column).toFixed(3) + ')');
+                c.fillStyle = m;
+                c.fillRect(0, 0, W * dpr, H * dpr);
+                // the code sits behind the web
+                c.globalCompositeOperation = 'destination-over';
+                c.drawImage(drawCodeLayer(), 0, 0);
+            }
+
+            function build() {
+                W = canvas.clientWidth; H = canvas.clientHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+                web = C.generateWeb(W, H, 7);
+                buckets = Array.from({ length: NSB + 1 }, () => []);
+                web.segments.forEach((s, i) => buckets[Math.round(s.b * NSB)].push(i));
+                column = contentColumn();
+                drawStill();
+                if (spider && spider.resize) spider.resize(W, H, web);
+            }
+
+            function draw(t, dt) {
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.globalAlpha = 1;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(still, 0, 0);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (spider) { spider.update(t, dt); spider.draw(ctx, t, dt); }
+                debug.frames++;
+            }
+
+            function frame(now) {
+                if (document.hidden) { running = false; return; }
+                if (C.frameDue(now, last, 60)) {      // 60fps is plenty; spares 120/144Hz laptops
+                    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+                    last = now;
+                    draw((now - t0) / 1000, dt);
+                }
+                requestAnimationFrame(frame);
+            }
+
+            function start() {
+                if (reduceMotion) { draw(0, 0); return; }
+                if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+            }
+
+            // The spider (after the video): long glowing legs — a soft red halo, a dark outline and a bright
+            // core ribbed with tiny glyphs — and a glyph-filled body in the same style. It follows the mouse
+            // calmly, feet resting on the threads, and sits still when the cursor does (see AsciiCore.updateGait).
+            // With no mouse it wanders from knot to knot, resting a few seconds at each.
+            spider = (function () {
+                const OPTS = { maxSpeed: C.SPIDER.speed, stopDist: 36, wanderTarget: null };
+                const BODY_RAMP = ':-=+*#%@';
+                const SHADE = ['#3d0408', '#5e0a10', '#8B0A14', '#B3141F', '#D0213A', '#E5484D', '#F28B8F', '#FBD3D4'];
+                const FONT = '"JetBrains Mono", ui-monospace, monospace';
+                let s = null, legs = [], target = null, wanderAt = 0, restUntil = 0, alpha = 1, scale = 1;
+                const api = { x: -1e9, y: -1e9 };
+                const legLen = () => (C.SPIDER.l1 + C.SPIDER.l2) * scale;
+                const snap = (p, ok) => C.nearestOnWeb(p, web, 0.55 * legLen(), ok);
+                const rot = (h, x, y) => ({ x: x * Math.cos(h) - y * Math.sin(h), y: x * Math.sin(h) + y * Math.cos(h) });
+
+                function pickWander() {
+                    const pad = 60;
+                    const inView = web.knots.filter(k => k.x > pad && k.x < W - pad && k.y > pad && k.y < H - pad);
+                    const k = inView.length ? inView[Math.floor(Math.random() * inView.length)] : { x: W / 2, y: H / 3 };
+                    OPTS.wanderTarget = { x: k.x, y: k.y };
+                    wanderAt = performance.now();
+                }
+
+                function reset() {
+                    scale = W < 600 ? 0.8 : 1;
+                    if (!s) s = { x: web.hub.x, y: Math.max(80, web.hub.y + 0.16 * Math.max(W, H)), vx: 0, vy: 0, heading: Math.PI / 2 };
+                    s.x = Math.max(20, Math.min(W - 20, s.x)); s.y = Math.max(20, Math.min(H - 20, s.y));
+                    legs = C.initLegs(s, scale, snap);
+                    pickWander();
+                    restUntil = performance.now() + 2500;
+                }
+
+                function textRects() {
+                    const rects = [];
+                    document.querySelectorAll('header, nav, h2, .about-text, footer').forEach(el => rects.push(el.getBoundingClientRect()));
+                    const list = document.querySelector('.experience-list');
+                    if (list) {
+                        const r = list.getBoundingClientRect();
+                        rects.push({ left: r.left, top: r.top, right: r.left + parseFloat(getComputedStyle(list).paddingLeft), bottom: r.bottom });
+                    }
+                    return rects;
+                }
+
+                api.resize = function () { reset(); };
+
+                api.update = function (t, dt) {
+                    if (!s) reset();
+                    const now = performance.now();
+                    let resting = false;
+                    if (!target) {
+                        const arrived = Math.hypot(OPTS.wanderTarget.x - s.x, OPTS.wanderTarget.y - s.y) < 14;
+                        if (arrived && !restUntil) restUntil = now + 3000 + Math.random() * 4000;   // sit a while
+                        if (restUntil && now > restUntil) { pickWander(); restUntil = 0; }
+                        else if (!restUntil && now - wanderAt > 20000) pickWander();
+                        resting = restUntil > 0;
+                    }
+                    s = C.stepSpider(s, target, dt, resting ? { ...OPTS, wanderTarget: null } : OPTS);
+                    api.x = s.x; api.y = s.y;
+                    C.updateGait(legs, s, dt, { scale, snap });
+                    const want = C.ghostAt(s.x, s.y, textRects());
+                    alpha += (want - alpha) * Math.min(1, dt * 8 || 1);
+                    debug.spider = { x: s.x, y: s.y, heading: s.heading, alpha, mode: target ? 'follow' : resting ? 'rest' : 'wander',
+                        legs: legs.map((l, i) => ({ x: l.x, y: l.y, air: l.p >= 0, hip: C.spiderLegGeom(s, i, scale).hip })) };
+                };
+
+                // Seen from above, a spider's knee rises up out of the screen, so each leg projects as an almost
+                // straight line. Solve the leg in its upright plane (fixed bone lengths, so it never stretches),
+                // then show the knee's height as a slight outward bend and a brighter joint.
+                function legPaths() {
+                    const l1 = C.SPIDER.l1 * scale, l2 = C.SPIDER.l2 * scale, lift = 0.22 * (l1 + l2);
+                    return legs.map((l, i) => {
+                        const { hip } = C.spiderLegGeom(s, i, scale);
+                        const foot = { x: l.x, y: l.y };
+                        const dx = foot.x - hip.x, dy = foot.y - hip.y, d = Math.hypot(dx, dy) || 1;
+                        const k1 = C.solveLeg({ x: 0, y: lift }, { x: d, y: 0 }, l1, l2, 1);
+                        const k2 = C.solveLeg({ x: 0, y: lift }, { x: d, y: 0 }, l1, l2, -1);
+                        const kn = k1.y >= k2.y ? k1 : k2;                                  // knee up, not into the web
+                        const ux = dx / d, uy = dy / d;
+                        const out = (-uy * (hip.x - s.x) + ux * (hip.y - s.y)) >= 0 ? 1 : -1;  // bend away from the body
+                        const bend = Math.max(0, kn.y) * 0.18 * out;
+                        const knee = { x: hip.x + ux * kn.x - uy * bend, y: hip.y + uy * kn.x + ux * bend, h: Math.max(0, kn.y) / (l1 + l2) };
+                        return [hip, knee, foot];
                     });
                 }
-                hops.forEach((hop, n) => { n.flash = now + hop * 90; });
-            }
 
-            function onClick(x, y) {
-                const now = performance.now();
-                // Shockwave: push nearby nodes outward
-                nodes.forEach(n => {
-                    const dx = n.x - x, dy = n.y - y;
-                    const d = Math.hypot(dx, dy) || 1;
-                    if (d < 160) {
-                        const f = (1 - d / 160) * 3;
-                        n.vx += (dx / d) * f;
-                        n.vy += (dy / d) * f;
-                    }
-                });
-                // Drop a new node, retiring the oldest clicked-in one past the limit
-                nodes.push(makeNode(x, y, true));
-                const spawned = nodes.filter(n => n.spawned);
-                if (spawned.length > EXTRA) nodes.splice(nodes.indexOf(spawned[0]), 1);
-                rings.push({ x, y, start: now });
-                ping(x, y, now);
-            }
-
-            function physics() {
-                nodes.forEach(n => {
-                    if (hold) {
-                        const dx = hold.x - n.x, dy = hold.y - n.y;
-                        const d = Math.hypot(dx, dy) || 1;
-                        if (d < WELL) {
-                            const f = 1 - d / WELL;
-                            // Pull inward plus a sideways push, which turns into an orbit
-                            n.vx += (dx / d) * f * 0.5 + (-dy / d) * f * 0.35;
-                            n.vy += (dy / d) * f * 0.5 + (dx / d) * f * 0.35;
-                        }
-                    }
-                    // Ease back toward the calm drift once nothing is acting on the node
-                    n.vx += (n.bvx - n.vx) * 0.02;
-                    n.vy += (n.bvy - n.vy) * 0.02;
-                    const speed = Math.hypot(n.vx, n.vy);
-                    if (speed > MAX_SPEED) { n.vx *= MAX_SPEED / speed; n.vy *= MAX_SPEED / speed; }
-                    n.x += n.vx;
-                    n.y += n.vy;
-                    if (n.x < 0) { n.x = 0; n.vx = Math.abs(n.vx); n.bvx = Math.abs(n.bvx); }
-                    if (n.x > w) { n.x = w; n.vx = -Math.abs(n.vx); n.bvx = -Math.abs(n.bvx); }
-                    if (n.y < 0) { n.y = 0; n.vy = Math.abs(n.vy); n.bvy = Math.abs(n.bvy); }
-                    if (n.y > h) { n.y = h; n.vy = -Math.abs(n.vy); n.bvy = -Math.abs(n.bvy); }
-                });
-            }
-
-            function draw() {
-                const now = performance.now();
-                ctx.clearRect(0, 0, w, h);
-
-                // Where each node is drawn: nudged toward the cursor (render-only, so nodes never clump)
-                const pts = nodes.map(n => {
-                    let x = n.x, y = n.y, near = 0;
-                    if (cursor && !hold) {
-                        const dx = cursor.x - n.x, dy = cursor.y - n.y;
-                        const d = Math.hypot(dx, dy);
-                        if (d < REACH) {
-                            near = 1 - d / REACH;
-                            x += dx * near * 0.12;
-                            y += dy * near * 0.12;
-                        }
-                    }
-                    // Ping flash: bright for a moment, then fades over 600ms
-                    const t = n.flash < 0 ? -1 : now - n.flash;
-                    const flash = t >= 0 && t < 600 ? 1 - t / 600 : 0;
-                    // Clicked-in nodes fade in
-                    const grow = n.spawned ? Math.min(1, (now - n.born) / 300) : 1;
-                    return { x, y, near, flash, grow };
-                });
-
-                ctx.lineWidth = 1;
-                for (let i = 0; i < pts.length; i++) {
-                    const a = pts[i];
-                    for (let j = i + 1; j < pts.length; j++) {
-                        const b = pts[j];
-                        const d = Math.hypot(a.x - b.x, a.y - b.y);
-                        if (d < LINK) {
-                            const boost = Math.max(a.near, b.near) * 0.3 + Math.min(a.flash, b.flash) * 0.6;
-                            ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - d / LINK) * (0.2 + boost)) + ')';
-                            ctx.beginPath();
-                            ctx.moveTo(a.x, a.y);
-                            ctx.lineTo(b.x, b.y);
-                            ctx.stroke();
-                        }
-                    }
-                    if (a.near > 0) {
-                        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (a.near * 0.45) + ')';
-                        ctx.beginPath();
-                        ctx.moveTo(a.x, a.y);
-                        ctx.lineTo(cursor.x, cursor.y);
-                        ctx.stroke();
-                    }
-                    const lit = Math.max(a.near, a.flash);
-                    ctx.fillStyle = lit > 0
-                        ? 'rgba(125, 211, 252, ' + (0.4 + lit * 0.6) * a.grow + ')'
-                        : 'rgba(190, 190, 202, ' + 0.58 * a.grow + ')';
-                    const size = (2.75 + a.near * 1.5 + a.flash * 2.5) * a.grow;
-                    ctx.fillRect(a.x - size / 2, a.y - size / 2, size, size);
-                }
-
-                // Click rings
-                for (let i = rings.length - 1; i >= 0; i--) {
-                    const t = (now - rings[i].start) / 600;
-                    if (t >= 1) { rings.splice(i, 1); continue; }
-                    ctx.strokeStyle = 'rgba(56, 189, 248, ' + (1 - t) * 0.6 + ')';
+                function strokeLegs(ctx, paths) {
                     ctx.beginPath();
-                    ctx.arc(rings[i].x, rings[i].y, 6 + t * 150, 0, Math.PI * 2);
+                    for (const [a, b, c] of paths) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); }
                     ctx.stroke();
                 }
 
-                // Gravity well: pulsing core while the mouse is held down
-                if (hold) {
-                    const held = Math.min(1, (now - hold.start) / 400);
-                    const pulse = 0.5 + 0.5 * Math.sin(now / 120);
-                    ctx.strokeStyle = 'rgba(56, 189, 248, ' + (0.25 + pulse * 0.25) * held + ')';
-                    ctx.beginPath();
-                    ctx.arc(hold.x, hold.y, 14 + pulse * 6, 0, Math.PI * 2);
-                    ctx.stroke();
-                    ctx.fillStyle = 'rgba(125, 211, 252, ' + 0.8 * held + ')';
-                    ctx.beginPath();
-                    ctx.arc(hold.x, hold.y, 3, 0, Math.PI * 2);
-                    ctx.fill();
+                // a body part: glow, dark outline, then shaded glyphs
+                function bodyPart(ctx, cx, cy, ra, rb, light) {
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(s.heading);
+                    ctx.shadowColor = 'rgba(208, 33, 58, 0.7)';
+                    ctx.shadowBlur = 16 * scale;
+                    ctx.fillStyle = 'rgba(179, 20, 31, 0.35)';
+                    ctx.beginPath(); ctx.ellipse(0, 0, ra + 5 * scale, rb + 5 * scale, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = 'rgba(8, 0, 1, 0.92)';
+                    ctx.beginPath(); ctx.ellipse(0, 0, ra + 1.5 * scale, rb + 1.5 * scale, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.font = '700 ' + (10 * scale).toFixed(1) + 'px ' + FONT;
+                    const step = 5.4 * scale;
+                    for (let u = -ra; u <= ra; u += step) {
+                        for (let v = -rb; v <= rb; v += step) {
+                            const r = (u * u) / (ra * ra) + (v * v) / (rb * rb);
+                            if (r > 1) continue;
+                            const shade = Math.max(0, Math.min(0.999, 0.2 + Math.pow(1 - r, 1.2) * 0.75 + light + (u / ra) * 0.08));
+                            ctx.fillStyle = SHADE[Math.min(7, Math.floor(shade * 8))];
+                            ctx.fillText(BODY_RAMP[Math.floor(shade * BODY_RAMP.length)], u, v);
+                        }
+                    }
+                    ctx.restore();
                 }
-            }
 
-            function step() {
-                physics();
-                draw();
-                requestAnimationFrame(step);
-            }
+                api.draw = function (ctx) {
+                    if (!s) return;
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    const paths = legPaths();
+                    // legs: glow, dark outline, core
+                    ctx.shadowColor = 'rgba(208, 33, 58, 0.75)';
+                    ctx.shadowBlur = 18 * scale;
+                    ctx.strokeStyle = 'rgba(179, 20, 31, 0.32)';
+                    ctx.lineWidth = 15 * scale;
+                    strokeLegs(ctx, paths);
+                    ctx.shadowBlur = 0;
+                    ctx.strokeStyle = 'rgba(8, 0, 1, 0.92)';
+                    ctx.lineWidth = 8 * scale;
+                    strokeLegs(ctx, paths);
+                    ctx.strokeStyle = '#B3141F';
+                    ctx.lineWidth = 5 * scale;
+                    strokeLegs(ctx, paths);
+                    ctx.fillStyle = '#E5484D';
+                    for (const [, kn] of paths) {
+                        ctx.beginPath(); ctx.arc(kn.x, kn.y, (2.6 + 3 * kn.h) * scale, 0, Math.PI * 2); ctx.fill();
+                    }
+                    // the core is ribbed with tiny glyphs
+                    ctx.fillStyle = '#FFD9DC';
+                    ctx.font = '700 ' + (7.5 * scale).toFixed(1) + 'px ' + FONT;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    for (const pts of paths) {
+                        for (let j = 0; j < 2; j++) {
+                            const a = pts[j], b = pts[j + 1], len = Math.hypot(b.x - a.x, b.y - a.y);
+                            ctx.save();
+                            ctx.translate(a.x, a.y);
+                            ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2);
+                            for (let d = 4 * scale; d < len - 2 * scale; d += 4.5 * scale) ctx.fillText('=', 0, -d);
+                            ctx.restore();
+                        }
+                    }
+                    // body: abdomen behind, cephalothorax over the hips
+                    const ab = rot(s.heading, -33 * scale, 0);
+                    bodyPart(ctx, s.x + ab.x, s.y + ab.y, 23 * scale, 17 * scale, 0);
+                    bodyPart(ctx, s.x, s.y, 14 * scale, 12 * scale, 0.08);
+                    ctx.restore();
+                };
 
-            setup();
-            window.addEventListener('resize', () => { setup(); if (reduceMotion) draw(); });
+                // follow the mouse; wander when it leaves (touch screens never set a target)
+                window.addEventListener('pointermove', e => {
+                    if (e.pointerType === 'mouse') target = { x: e.clientX, y: e.clientY };
+                }, { passive: true });
+                document.documentElement.addEventListener('mouseleave', () => { target = null; });
+                window.addEventListener('blur', () => { target = null; });
+                return api;
+            })();
 
-            window.addEventListener('pointermove', e => {
-                cursor = { x: e.clientX, y: e.clientY };
-                if (hold) {
-                    if (Math.hypot(e.clientX - hold.x0, e.clientY - hold.y0) > 8) hold.moved = true;
-                    hold.x = e.clientX;
-                    hold.y = e.clientY;
-                }
-                if (reduceMotion) draw();
-            }, { passive: true });
-
-            document.addEventListener('pointerleave', () => {
-                cursor = null;
-                if (reduceMotion) draw();
+            const fontReady = document.fonts ? document.fonts.load(CODE_FONT, 'abc').catch(() => {}) : Promise.resolve();
+            fontReady.then(() => {
+                build();
+                start();
+                // rebuild whenever the canvas (full viewport) changes size, after layout has settled
+                let bw = W, bh = H, bd = dpr;
+                new ResizeObserver(() => {
+                    const d = Math.min(window.devicePixelRatio || 1, 2);
+                    if (canvas.clientWidth === bw && canvas.clientHeight === bh && d === bd) return;
+                    bw = canvas.clientWidth; bh = canvas.clientHeight; bd = d;
+                    build();
+                    if (reduceMotion) draw(0, 0);
+                }).observe(canvas);
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
             });
-
-            // Reduced motion: one still frame with hover highlights, no physics or play
-            if (reduceMotion) {
-                draw();
-                return;
-            }
-
-            window.addEventListener('pointerdown', e => {
-                if (e.button !== 0 || e.target.closest(NOT_BACKGROUND)) return;
-                hold = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, start: performance.now(), moved: false };
-                document.documentElement.classList.add('net-grab');
-            });
-
-            function release(cancelled) {
-                if (!hold) return;
-                const quick = performance.now() - hold.start < 250 && !hold.moved;
-                if (quick && !cancelled) onClick(hold.x, hold.y);
-                hold = null;
-                document.documentElement.classList.remove('net-grab');
-            }
-
-            window.addEventListener('pointerup', () => release(false));
-            window.addEventListener('pointercancel', () => release(true));
-            window.addEventListener('blur', () => release(true));
-
-            requestAnimationFrame(step);
         })();
 
         const reveals = document.querySelectorAll('.reveal');
         const navLinks = document.querySelectorAll('nav a');
 
-        if (!('IntersectionObserver' in window)) {
-            reveals.forEach(el => el.classList.add('visible'));
-            return;
-        }
-
         // Fade cards in as they scroll into view, staggered within each group
-        reveals.forEach(el => {
-            const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
-            el.style.setProperty('--d', (siblings.indexOf(el) * 0.07) + 's');
-        });
-
-        const revealObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
+        if (!('IntersectionObserver' in window) || reduceMotion) {
+            reveals.forEach(el => el.classList.add('visible'));
+        } else {
+            reveals.forEach(el => {
+                const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
+                el.style.setProperty('--d', (siblings.indexOf(el) * 0.07) + 's');
             });
-        }, { rootMargin: '0px 0px -40px 0px' });
-
-        reveals.forEach(el => revealObserver.observe(el));
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(el => revealObserver.observe(el));
+        }
 
         // Highlight the nav link for the section currently on screen
         const sections = Array.from(document.querySelectorAll('section[id]'));
         const nav = document.querySelector('nav');
-
+        const navScroller = nav.querySelector('.fr-body');
         const indicator = document.querySelector('.nav-indicator');
         let activeId = null;
 
@@ -1262,8 +2080,8 @@
             moveIndicator();
             // On narrow screens where the nav scrolls sideways, keep the active link in view
             const link = document.querySelector('nav a.active');
-            if (link && nav.scrollWidth > nav.clientWidth) {
-                nav.scrollTo({ left: link.offsetLeft - 8, behavior: 'smooth' });
+            if (link && navScroller.scrollWidth > navScroller.clientWidth) {
+                navScroller.scrollTo({ left: link.offsetLeft - 8, behavior: reduceMotion ? 'auto' : 'smooth' });
             }
         }
 
